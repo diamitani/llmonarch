@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { BRAND_ASSETS } from '../data/monarchCatalog';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { BRAND_ASSETS, COMPANY_INFO } from '../data/monarchCatalog';
 
 export type AppView = 'home' | 'platforms' | 'product' | 'compare' | 'about' | 'contact';
 
@@ -77,15 +77,17 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single Sovereign Gold primary action */}
+        {/* Zone 3: Single Sovereign Gold primary action linked to Calendly */}
         <div className="flex shrink-0 items-center gap-3">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('contact')}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-[#060D1F] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#E5C158] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+          <a
+            href={COMPANY_INFO.calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-[#060D1F] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#E5C158] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
           >
-            Get in Touch
-          </button>
+            <span>Get in Touch</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
 
           <button
             type="button"
@@ -116,10 +118,20 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#D4AF37] px-4 py-2.5 text-sm font-semibold text-[#060D1F]"
+              className="flex min-h-[44px] items-center justify-between border-b border-[#A9C7F2]/10 py-3 text-left text-base font-medium text-[#F4F7FC]"
             >
-              Get in Touch
+              <span>Contact</span>
             </button>
+            <a
+              href={COMPANY_INFO.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-sm font-semibold text-[#060D1F]"
+            >
+              <span>Get in Touch</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
       )}

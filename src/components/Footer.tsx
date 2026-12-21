@@ -41,6 +41,24 @@ export function Footer({ onNavigate, onSelectProduct }: FooterProps) {
               <br />
               {COMPANY_INFO.founderTitle}, {COMPANY_INFO.founderName}
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs">
+              <a
+                href={`mailto:${COMPANY_INFO.contactEmail}`}
+                className="text-[#D4AF37] hover:text-[#E5C158] transition-colors"
+              >
+                {COMPANY_INFO.contactEmail}
+              </a>
+              <span aria-hidden="true" className="text-[#6B82A6]">·</span>
+              <a
+                href={COMPANY_INFO.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#A9C7F2] hover:text-[#F4F7FC] transition-colors"
+              >
+                <span>calendly.com/diamitani</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
           </div>
 
           {/* Site navigation */}

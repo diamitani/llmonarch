@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { useState, FormEvent } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail } from 'lucide-react';
 import {
   BRAND_ASSETS,
   COMPANY_INFO,
@@ -26,6 +26,20 @@ export function HomeView({
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [aboutImgFailed, setAboutImgFailed] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [quickEmailSubject, setQuickEmailSubject] = useState('');
+  const [quickEmailBody, setQuickEmailBody] = useState('');
+
+  const handleQuickMailto = (e: FormEvent) => {
+    e.preventDefault();
+    const subject =
+      quickEmailSubject.trim() || 'Inquiry for Monarch Super Intelligent Holdings';
+    const body =
+      quickEmailBody.trim() ||
+      'Hi Patrick,\n\nI am reaching out regarding Monarch Super Intelligent Holdings.';
+    window.location.href = `mailto:${COMPANY_INFO.contactEmail}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
 
   return (
     <div className="bg-[#060D1F]">
@@ -77,15 +91,15 @@ export function HomeView({
               {/* Center/Bottom hero copy & CTA */}
               <div className="mt-16 max-w-3xl">
                 <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.35rem)] font-semibold leading-[1.04] tracking-tight text-[#F4F7FC]">
-                  {COMPANY_INFO.primaryMantra}.
+                  {COMPANY_INFO.heroHeadline}
                 </h1>
 
-                <p className="mt-5 text-lg font-medium text-[#D4AF37] sm:text-xl">
-                  {COMPANY_INFO.motto} — “{COMPANY_INFO.secondaryMantra}”
+                <p className="mt-4 font-display text-xl font-medium tracking-tight text-[#D4AF37] sm:text-2xl">
+                  {COMPANY_INFO.heroSubheadline}
                 </p>
 
-                <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#D8E2F2] sm:text-lg">
-                  {COMPANY_INFO.overview}
+                <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#D8E2F2] sm:text-lg">
+                  {COMPANY_INFO.heroBody}
                 </p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -395,35 +409,100 @@ export function HomeView({
         </div>
       </section>
 
-      {/* SECTION 8 (Director 2 / Velmoraine): ROUNDED CONTACT CTA CARD */}
+      {/* SECTION 8 (Director 2 / Velmoraine): ROUNDED CONTACT CTA CARD + DIRECT MAILTO */}
       <section className="px-4 py-20 sm:px-6 lg:py-24">
         <div className="mx-auto max-w-[1280px]">
-          <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#0C1B3A] p-8 sm:p-14 lg:p-16">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#0C1B3A] p-8 sm:p-12 lg:p-16">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-6">
                 <p className="mb-3 text-[13px] font-medium text-[#D4AF37]">
                   Get in Touch
                 </p>
                 <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F4F7FC] sm:text-5xl sm:leading-[1.08]">
                   Your next move starts with a conversation.
                 </h2>
-                <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#C6D4EA]">
-                  Reach out to Monarch Super Intelligent Holdings and Diamitani Industries,
-                  Inc. for partnerships, community deployments, press, or AI training
-                  workshops.
+                <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#C6D4EA]">
+                  Book time directly on Calendly or send a direct message to Patrick
+                  Diamitani regarding Monarch Super Intelligent Holdings, partnerships, or
+                  LetsVibeAI team training.
                 </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <a
+                    href={COMPANY_INFO.calendlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors duration-200 hover:bg-[#E5C158]"
+                  >
+                    <span>Get in Touch on Calendly</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+
+                  <a
+                    href={`mailto:${COMPANY_INFO.contactEmail}?subject=${encodeURIComponent(
+                      'Inquiry — Monarch Super Intelligent Holdings'
+                    )}`}
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#A9C7F2]/24 bg-[#060D1F]/65 px-5 py-3 text-sm font-medium text-[#F4F7FC] whitespace-nowrap transition-colors hover:border-[#D4AF37]/60 hover:text-[#E5C158]"
+                  >
+                    <Mail className="h-4 w-4 text-[#D4AF37]" />
+                    <span>{COMPANY_INFO.contactEmail}</span>
+                  </a>
+                </div>
               </div>
 
-              <div className="flex lg:col-span-4 lg:justify-end">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-7 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors duration-200 hover:bg-[#E5C158]"
-                >
-                  <span>Contact Monarch</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
+              {/* Direct mailto message box */}
+              <form
+                onSubmit={handleQuickMailto}
+                className="rounded-xl border border-[#A9C7F2]/16 bg-[#060D1F]/75 p-6 sm:p-7 lg:col-span-6"
+              >
+                <p className="mb-4 text-xs font-medium text-[#A9C7F2]">
+                  Send a direct message · {COMPANY_INFO.contactEmail}
+                </p>
+                <div className="space-y-3.5">
+                  <div>
+                    <label htmlFor="home-mail-subject" className="sr-only">
+                      Subject
+                    </label>
+                    <input
+                      id="home-mail-subject"
+                      type="text"
+                      value={quickEmailSubject}
+                      onChange={(e) => setQuickEmailSubject(e.target.value)}
+                      placeholder="Subject (e.g., Partnership, Media, Platform Inquiry)"
+                      className="min-h-[44px] w-full rounded-lg border border-[#A9C7F2]/18 bg-[#0C1B3A] px-3.5 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="home-mail-body" className="sr-only">
+                      Message
+                    </label>
+                    <textarea
+                      id="home-mail-body"
+                      rows={3}
+                      value={quickEmailBody}
+                      onChange={(e) => setQuickEmailBody(e.target.value)}
+                      placeholder="Write your message to Patrick Diamitani..."
+                      className="w-full rounded-lg border border-[#A9C7F2]/18 bg-[#0C1B3A] p-3.5 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button
+                      type="submit"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/60 bg-[#D4AF37]/12 px-5 py-2.5 text-sm font-semibold text-[#E5C158] whitespace-nowrap transition-colors hover:bg-[#D4AF37] hover:text-[#060D1F]"
+                    >
+                      <Mail className="h-4 w-4" />
+                      <span>Open Email Message</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('contact')}
+                      className="text-xs font-medium text-[#9BB0CF] hover:text-[#F4F7FC]"
+                    >
+                      Full Contact Page →
+                    </button>
+                  </div>
+                </div>
+              </form>
             </div>
           </div>
         </div>

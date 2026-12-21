@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
+  COMPANY_INFO,
   MONARCH_PRODUCTS,
   ProductCategory,
 } from '../data/monarchCatalog';
@@ -162,14 +163,24 @@ export function PlatformsDirectoryView({
                   press inquiries, or LetsVibeAI team training.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors hover:bg-[#E5C158] lg:self-auto"
-              >
-                <span>Get in Touch</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+                <a
+                  href={COMPANY_INFO.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors hover:bg-[#E5C158]"
+                >
+                  <span>Get in Touch</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={onNavigateContact}
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg border border-[#A9C7F2]/24 px-5 py-3 text-sm font-medium text-[#F4F7FC] whitespace-nowrap transition-colors hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+                >
+                  <span>Email Us</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

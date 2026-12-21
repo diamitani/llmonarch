@@ -59,8 +59,14 @@ export const COMPANY_INFO = {
   founderName: 'Patrick Diamitani',
   founderTitle: 'President and Founder',
   motto: 'AI for the people',
+  heroHeadline: 'AI for the People.',
+  heroSubheadline: 'Rule the kingdom within using super intelligence.',
+  heroBody:
+    'Monarch Super Intelligent Holdings owns and operates vertical AI platforms that help everyday consumers across law, finance, health, and more. Each of our agents caters to a specific need in your life and is designed to help you master and navigate the issues in your own personal kingdom.',
   primaryMantra: 'Super Intelligence to Rule Your Kingdom',
   secondaryMantra: 'Be the King of Your Super Intelligence',
+  calendlyUrl: 'https://calendly.com/diamitani',
+  contactEmail: 'patrick.diamitani@gmail.com',
   overview:
     'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc. We own and operate a portfolio of vertical AI applications for consumers—building agentic web apps across finance, health, government, law, fitness, and AI education to help everyday people make the most out of super intelligence.',
   advocacy:
@@ -69,9 +75,9 @@ export const COMPANY_INFO = {
 
 export const MONARCH_PRODUCTS: MonarchProduct[] = [
   {
-    id: 'legalus',
+    id: 'lex',
     index: '01',
-    name: 'Legalus',
+    name: 'Lex',
     role: 'Pro Se Legal Agent',
     category: 'Law & Civic',
     platformType: 'Vertical AI Agent',
@@ -82,9 +88,9 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     shortSummary:
       'A pro se legal agent built to help everyday individuals organize case facts, navigate procedural steps, and prepare structured legal documentation with confidence.',
     editorialWriteup: [
-      'Millions of people enter civil, housing, family, and small-claims courts each year without legal counsel—often navigating unfamiliar procedural terminology, strict deadlines, and intimidating filing rules alone. Legalus was created to bring accessible, structured intelligence directly to self-represented (pro se) litigants.',
-      'Operating at lex.longlivemonarch.com, Legalus acts as an organized case companion: helping users break down complex legal situations into chronological timelines, clarify filing stages, review document checklists, and structure factual narratives clearly before stepping into a courthouse or consulting legal aid.',
-      'Legalus embodies Monarch’s “AI for the people” principle where stakes are highest—removing unnecessary friction and informational asymmetry so everyday citizens can stand informed and prepared.',
+      'Millions of people enter civil, housing, family, and small-claims courts each year without legal counsel—often navigating unfamiliar procedural terminology, strict deadlines, and intimidating filing rules alone. Lex was created to bring accessible, structured intelligence directly to self-represented (pro se) litigants.',
+      'Operating at lex.longlivemonarch.com, Lex acts as an organized case companion: helping users break down complex legal situations into chronological timelines, clarify filing stages, review document checklists, and structure factual narratives clearly before stepping into a courthouse or consulting legal aid.',
+      'Lex embodies Monarch’s “AI for the people” principle where stakes are highest—removing unnecessary friction and informational asymmetry so everyday citizens can stand informed and prepared.',
     ],
     capabilities: [
       {
@@ -120,7 +126,7 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
       { label: 'Best For', value: 'Self-represented everyday litigants' },
     ],
     notice:
-      'Legalus provides legal information and pro se case organization tools; it does not constitute formal legal advice or attorney representation.',
+      'Lex provides legal information and pro se case organization tools; it does not constitute formal legal advice or attorney representation.',
     imageUrl: BRAND_ASSETS.legalusImage,
     imageAlt: 'Refined modern law library illuminated by a warm brass desk lamp at dusk',
   },
@@ -294,14 +300,14 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     category: 'Health & Fitness',
     platformType: 'Vertical AI Agent',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://www.trainlola.com',
-    displayDomain: 'www.trainlola.com',
+    externalUrl: 'https://trainlola.com',
+    displayDomain: 'trainlola.com',
     headline: 'Personalized AI workout planning built around real accountability.',
     shortSummary:
       'An AI-powered personal fitness platform delivering custom weekly workout plans, structured progress tracking, and calendar-synced social training with friends or partners.',
     editorialWriteup: [
       'Consistency is the hardest part of personal fitness—not because people lack ambition, but because generic workout templates rarely fit real schedules, recovery needs, or daily life. Train Lola brings adaptive personal coaching into an intuitive, human-centered fitness agent.',
-      'Available at www.trainlola.com, Lola builds customized weekly workout plans tailored to your goals and tracks measurable progress session by session, removing the friction of figuring out what to train each day.',
+      'Available at trainlola.com, Lola builds customized weekly workout plans tailored to your goals and tracks measurable progress session by session, removing the friction of figuring out what to train each day.',
       'Beyond individualized programming, Train Lola emphasizes real-world accountability: users can connect, sync calendars, and coordinate workouts alongside friends or training partners so fitness becomes a sustainable lifestyle habit rather than a solo chore.',
     ],
     capabilities: [
@@ -333,7 +339,7 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     ],
     specs: [
       { label: 'Vertical', value: 'Personal Fitness & Vitality' },
-      { label: 'Live URL', value: 'www.trainlola.com' },
+      { label: 'Live URL', value: 'trainlola.com' },
       { label: 'Platform Type', value: 'Personal Fitness Agent' },
       { label: 'Highlight', value: 'Custom Weekly Plans & Partner Sync' },
     ],
@@ -517,7 +523,7 @@ export const VERTICAL_OFFERINGS: Array<{
     index: '01',
     title: 'Law & Civic Access',
     category: 'Law & Civic',
-    platformsLabel: 'Legalus · GovServe · Civic Pie',
+    platformsLabel: 'Lex · GovServe · Civic Pie',
     summary:
       'Pro se legal organization, unified government agency lookup, and nonpartisan hyperlocal district tracking built directly on public clarity.',
   },
@@ -587,17 +593,18 @@ export const FAQ_ITEMS = [
       'Yes. Healthie is a public nationwide directory of verified free clinics, sliding-scale FQHCs, and 501(r) hospital Charity Care programs across all 50 states and DC, and Civic Pie is a free, nonpartisan, public-data-only hyperlocal civic platform requiring no account. LetsVibeAI also provides its complete 10-module core AI training curriculum for free.',
   },
   {
-    question: 'Does Sentinel provide investment advice or does Legalus replace an attorney?',
+    question: 'Does Sentinel provide investment advice or does Lex replace an attorney?',
     answer:
-      'No. Sentinel Trading is an educational AI market research tool built around cited sources—it does not offer personalized investment advice. Likewise, Legalus is a pro se legal information and case organization agent designed to help self-represented individuals stay prepared, not formal legal representation by a licensed attorney.',
+      'No. Sentinel Trading is an educational AI market research tool built around cited sources—it does not offer personalized investment advice. Likewise, Lex is a pro se legal information and case organization agent designed to help self-represented individuals stay prepared, not formal legal representation by a licensed attorney.',
   },
   {
     question: 'How can partners, press, or organizations connect with Diamitani Industries, Inc.?',
     answer:
-      'Visit our Contact page to send an inquiry regarding partnerships, media coverage, community health or civic rollouts, or team AI workshops through LetsVibeAI.',
+      'Book time directly via calendly.com/diamitani or send an email to patrick.diamitani@gmail.com regarding partnerships, media coverage, community health or civic rollouts, or team AI workshops through LetsVibeAI.',
   },
 ];
 
 export function getProductById(id: string): MonarchProduct | undefined {
-  return MONARCH_PRODUCTS.find((product) => product.id === id);
+  const normalized = id === 'legalus' ? 'lex' : id;
+  return MONARCH_PRODUCTS.find((product) => product.id === normalized);
 }

@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react';
-import { ChevronDown, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ChevronDown, CheckCircle2, ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import {
   BRAND_ASSETS,
   COMPANY_INFO,
@@ -62,6 +62,14 @@ export function PhilosophyContactView({
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    const subject = `[Monarch] ${form.topic} — ${form.name.trim()}`;
+    const body = `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\nTopic: ${form.topic}\n\n${form.message.trim()}`;
+    const mailtoHref = `mailto:${COMPANY_INFO.contactEmail}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoHref;
+
     setSubmittedReceipt({
       name: form.name.trim(),
       topic: form.topic,
@@ -122,9 +130,29 @@ export function PhilosophyContactView({
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-[#9BB0CF]">Holding Company Mantra</dt>
-                      <dd className="mt-0.5 font-medium text-[#D4AF37]">
-                        “{COMPANY_INFO.secondaryMantra}”
+                      <dt className="text-xs text-[#9BB0CF]">Direct Email</dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={`mailto:${COMPANY_INFO.contactEmail}`}
+                          className="inline-flex items-center gap-1.5 font-medium text-[#D4AF37] hover:text-[#E5C158]"
+                        >
+                          <Mail className="h-3.5 w-3.5" />
+                          <span>{COMPANY_INFO.contactEmail}</span>
+                        </a>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-[#9BB0CF]">Schedule a Call</dt>
+                      <dd className="mt-1">
+                        <a
+                          href={COMPANY_INFO.calendlyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-4 py-2 text-xs font-semibold text-[#060D1F] transition-colors hover:bg-[#E5C158]"
+                        >
+                          <span>Get in Touch on Calendly</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
                       </dd>
                     </div>
                   </dl>
@@ -140,11 +168,26 @@ export function PhilosophyContactView({
                         Message received, {submittedReceipt.name}
                       </h2>
                       <p className="mt-2.5 max-w-[54ch] text-sm leading-relaxed text-[#B8C7E0]">
-                        Your inquiry regarding{' '}
+                        Your email draft to{' '}
+                        <a
+                          href={`mailto:${COMPANY_INFO.contactEmail}`}
+                          className="text-[#D4AF37] underline underline-offset-2"
+                        >
+                          {COMPANY_INFO.contactEmail}
+                        </a>{' '}
+                        regarding{' '}
                         <span className="text-[#F4F7FC]">{submittedReceipt.topic}</span> was
-                        confirmed at {submittedReceipt.timestamp}. Thank you for connecting
-                        with Monarch Super Intelligent Holdings and Diamitani Industries,
-                        Inc.
+                        opened at {submittedReceipt.timestamp}. You can also schedule time
+                        directly on{' '}
+                        <a
+                          href={COMPANY_INFO.calendlyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#D4AF37] underline underline-offset-2"
+                        >
+                          Calendly
+                        </a>
+                        .
                       </p>
                       <button
                         type="button"
@@ -425,14 +468,25 @@ export function PhilosophyContactView({
                 Ready to connect with Diamitani Industries, Inc.?
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={onGoToContact}
-              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap hover:bg-[#E5C158] lg:self-auto"
-            >
-              <span>Get in Touch</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+              <a
+                href={COMPANY_INFO.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap hover:bg-[#E5C158]"
+              >
+                <span>Get in Touch</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <button
+                type="button"
+                onClick={onGoToContact}
+                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg border border-[#A9C7F2]/24 px-5 py-3 text-sm font-medium text-[#F4F7FC] whitespace-nowrap hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+              >
+                <Mail className="h-4 w-4" />
+                <span>Send Email</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
