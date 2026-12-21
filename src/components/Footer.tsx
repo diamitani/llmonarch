@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import {
   BRAND_ASSETS,
   COMPANY_INFO,
-  SLIDER_PRODUCTS,
+  MONARCH_PRODUCTS,
 } from '../data/monarchCatalog';
 import { AppView } from './Header';
 
@@ -13,7 +13,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate, onSelectProduct }: FooterProps) {
   return (
-    <footer className="border-t border-[#A9C7F2]/14 bg-[#050B1A] text-[#9BB0CF]">
+    <footer className="border-t border-[#A9C7F2]/12 bg-[#050B1A] text-[#9BB0CF]">
       <div className="mx-auto max-w-[1280px] px-6 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* Brand column */}
@@ -52,19 +52,19 @@ export function Footer({ onNavigate, onSelectProduct }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('home', 'portfolio-slider')}
+                  onClick={() => onNavigate('home')}
                   className="hover:text-[#F4F7FC] transition-colors"
                 >
-                  Portfolio Slider
+                  Home
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('agent')}
+                  onClick={() => onNavigate('platforms')}
                   className="hover:text-[#F4F7FC] transition-colors"
                 >
-                  Monarch Agent
+                  Platforms Directory
                 </button>
               </li>
               <li>
@@ -79,16 +79,16 @@ export function Footer({ onNavigate, onSelectProduct }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('philosophy')}
+                  onClick={() => onNavigate('about')}
                   className="hover:text-[#F4F7FC] transition-colors"
                 >
-                  Holding Philosophy
+                  About &amp; Philosophy
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('philosophy', 'contact-section')}
+                  onClick={() => onNavigate('contact')}
                   className="hover:text-[#F4F7FC] transition-colors"
                 >
                   Contact
@@ -103,7 +103,7 @@ export function Footer({ onNavigate, onSelectProduct }: FooterProps) {
               Vertical Platforms
             </h3>
             <ul className="grid grid-cols-1 gap-y-2.5 gap-x-4 text-sm sm:grid-cols-2">
-              {SLIDER_PRODUCTS.map((product) => (
+              {MONARCH_PRODUCTS.map((product) => (
                 <li key={product.id} className="flex items-center justify-between gap-2">
                   <button
                     type="button"
@@ -112,17 +112,15 @@ export function Footer({ onNavigate, onSelectProduct }: FooterProps) {
                   >
                     {product.name}
                   </button>
-                  {product.externalUrl && (
-                    <a
-                      href={product.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 text-[#D4AF37] hover:text-[#E5C158]"
-                      aria-label={`Open ${product.name} website`}
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                  <a
+                    href={product.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 text-[#D4AF37] hover:text-[#E5C158]"
+                    aria-label={`Open ${product.name} website`}
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,5 @@
 export type ProductCategory =
   | 'All'
-  | 'Flagship'
   | 'Law & Civic'
   | 'Health & Fitness'
   | 'Finance & Credit'
@@ -24,7 +23,7 @@ export interface MonarchProduct {
   category: Exclude<ProductCategory, 'All'>;
   platformType: string;
   statusLabel: string;
-  externalUrl: string | null;
+  externalUrl: string;
   displayDomain: string;
   headline: string;
   shortSummary: string;
@@ -35,18 +34,22 @@ export interface MonarchProduct {
   notice?: string;
   imageUrl: string;
   imageAlt: string;
-  accentTone: 'gold' | 'blue';
-  starterPrompt: string;
 }
 
 export const BRAND_ASSETS = {
   logoMark: '/assets/aistudio/logo-mark-light_4b5f19e6.png',
   logoLockup: '/assets/aistudio/logo-lockup-light_3943e7e8.png',
   heroImage: '/src/assets/images/hero_monarch_sovereign_1797843891353.jpg',
-  agentImage: '/src/assets/images/spotlight_monarch_agent_1797843891778.jpg',
-  civicLawImage: '/src/assets/images/spotlight_civic_law_1797843892036.jpg',
-  healthVitalityImage: '/src/assets/images/spotlight_health_vitality_1797843893107.jpg',
-  financeLearningImage: '/src/assets/images/spotlight_finance_learning_1797843894293.jpg',
+  aboutPavilionImage: '/src/assets/images/spotlight_health_vitality_1797843893107.jpg',
+  ctaAccentImage: '/src/assets/images/spotlight_monarch_agent_1797843891778.jpg',
+  legalusImage: '/src/assets/images/platform_legalus_court_1797848661919.jpg',
+  healthieImage: '/src/assets/images/platform_healthie_clinic_1797848662447.jpg',
+  govserveImage: '/src/assets/images/spotlight_civic_law_1797843892036.jpg',
+  civicPieImage: '/src/assets/images/platform_civicpie_townhall_1797848662391.jpg',
+  trainLolaImage: '/src/assets/images/platform_trainlola_fitness_1797848663517.jpg',
+  creditFixerImage: '/src/assets/images/platform_creditfixer_vault_1797848664128.jpg',
+  sentinelImage: '/src/assets/images/spotlight_finance_learning_1797843894293.jpg',
+  letsVibeAiImage: '/src/assets/images/platform_letsvibeai_studio_1797848663741.jpg',
 };
 
 export const COMPANY_INFO = {
@@ -66,65 +69,8 @@ export const COMPANY_INFO = {
 
 export const MONARCH_PRODUCTS: MonarchProduct[] = [
   {
-    id: 'monarch-agent',
-    index: '01',
-    name: 'Monarch Agent',
-    role: 'Agent & Lifestyle Dashboard',
-    category: 'Flagship',
-    platformType: 'Flagship Personal Agent',
-    statusLabel: 'Live on Monarch',
-    externalUrl: null,
-    displayDomain: 'Live Workspace',
-    headline: 'Your personal command layer across every Monarch vertical.',
-    shortSummary:
-      'Our flagship personal agent and lifestyle dashboard—connecting everyday decisions across law, healthcare, city agencies, civic life, fitness, credit, trading research, and AI training.',
-    editorialWriteup: [
-      'Monarch Agent & Lifestyle Dashboard is the first product of Monarch Super Intelligent Holdings and the connective tissue across the entire portfolio. Instead of forcing everyday people to hunt through disconnected directories, dense government PDFs, or fragmented software subscriptions, Monarch Agent brings personal super intelligence into a single calm starting point.',
-      'Whether you need help locating a verified free clinic on Healthie, checking who represents your district on Civic Pie, preparing pro se case organization in Legalus, or planning your next training week with Train Lola, Monarch Agent interprets your plain-language request and routes you directly to the right vertical platform with clear context.',
-      'Built around our core belief—“Be the King of Your Super Intelligence”—Monarch Agent puts the individual in command. You stay in control of your decisions, your life logistics, and how intelligent tools serve your household.',
-    ],
-    capabilities: [
-      {
-        title: 'Cross-Portfolio Routing',
-        detail:
-          'Translates everyday questions in plain English into clear next steps and direct links to the right Monarch application.',
-      },
-      {
-        title: 'Lifestyle Command Context',
-        detail:
-          'Bridges healthcare, civic services, legal preparation, personal fitness, credit repair, market research, and AI learning in one conversation.',
-      },
-      {
-        title: 'People-First Guidance',
-        detail:
-          'Explains complex institutional systems clearly without corporate jargon, paywalls, or black-box assumptions.',
-      },
-      {
-        title: 'Live Interactive Access',
-        detail:
-          'Available right here on the Monarch website—ask a question and stream grounded answers immediately.',
-      },
-    ],
-    everydayScenarios: [
-      'You are facing an unfamiliar civic, healthcare, or financial hurdle and want to know which Monarch tool solves it fastest.',
-      'You want a unified orientation to Monarch Super Intelligent Holdings, Diamitani Industries, Inc., and how our vertical agents fit together.',
-      'You want immediate practical guidance before jumping into Healthie, Legalus, GovServe, Civic Pie, Train Lola, Credit Fixer, Sentinel, or LetsVibeAI.',
-    ],
-    specs: [
-      { label: 'Vertical', value: 'Flagship & Lifestyle' },
-      { label: 'Access', value: 'Built-in Live Agent' },
-      { label: 'Primary Role', value: 'Routing & Personal Intelligence' },
-      { label: 'Operator', value: 'Monarch Super Intelligent Holdings' },
-    ],
-    imageUrl: BRAND_ASSETS.agentImage,
-    imageAlt: 'Precision dark navy and brushed gold sovereign dial representing Monarch Agent',
-    accentTone: 'gold',
-    starterPrompt:
-      'Give me a quick tour of the Monarch portfolio and how Monarch Agent helps everyday people.',
-  },
-  {
     id: 'legalus',
-    index: '02',
+    index: '01',
     name: 'Legalus',
     role: 'Pro Se Legal Agent',
     category: 'Law & Civic',
@@ -175,15 +121,12 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     ],
     notice:
       'Legalus provides legal information and pro se case organization tools; it does not constitute formal legal advice or attorney representation.',
-    imageUrl: BRAND_ASSETS.civicLawImage,
-    imageAlt: 'Monumental limestone and deep navy steel colonnade representing Legalus',
-    accentTone: 'gold',
-    starterPrompt:
-      'How can Legalus help someone representing themselves pro se organize a case?',
+    imageUrl: BRAND_ASSETS.legalusImage,
+    imageAlt: 'Refined modern law library illuminated by a warm brass desk lamp at dusk',
   },
   {
     id: 'healthie',
-    index: '03',
+    index: '02',
     name: 'Healthie',
     role: 'Free Clinic Directory',
     category: 'Health & Fitness',
@@ -232,15 +175,12 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
       { label: 'Coverage', value: 'All 50 States & DC' },
       { label: 'Key Feature', value: 'Map Search, Eligibility & Export' },
     ],
-    imageUrl: BRAND_ASSETS.healthVitalityImage,
-    imageAlt: 'Serene modern glass and slate wellness pavilion at twilight representing Healthie',
-    accentTone: 'blue',
-    starterPrompt:
-      'What kinds of clinics and hospital charity care options can I find on Healthie?',
+    imageUrl: BRAND_ASSETS.healthieImage,
+    imageAlt: 'Inviting modern glass and stone community healthcare clinic pavilion illuminated at twilight',
   },
   {
     id: 'govserve',
-    index: '04',
+    index: '03',
     name: 'GovServe',
     role: 'Gov Agency Directory',
     category: 'Law & Civic',
@@ -289,15 +229,12 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
       { label: 'Platform Type', value: 'Gov Agency Directory' },
       { label: 'Best For', value: 'Residents locating public offices' },
     ],
-    imageUrl: BRAND_ASSETS.civicLawImage,
-    imageAlt: 'Architectural civic colonnade arches at dusk representing GovServe',
-    accentTone: 'blue',
-    starterPrompt:
-      'How does GovServe help me find local city and government agencies?',
+    imageUrl: BRAND_ASSETS.govserveImage,
+    imageAlt: 'Monumental limestone and deep navy steel civic colonnade at dusk',
   },
   {
     id: 'civic-pie',
-    index: '05',
+    index: '04',
     name: 'Civic Pie',
     role: 'Elected Official Directory',
     category: 'Law & Civic',
@@ -346,15 +283,12 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
       { label: 'Data Policy', value: 'Nonpartisan · Public Data Only' },
       { label: 'Access', value: 'Free · No Account Required' },
     ],
-    imageUrl: BRAND_ASSETS.heroImage,
-    imageAlt: 'Modern civic architectural atrium at twilight representing Civic Pie',
-    accentTone: 'gold',
-    starterPrompt:
-      'What local district information and elected official details can I look up on Civic Pie?',
+    imageUrl: BRAND_ASSETS.civicPieImage,
+    imageAlt: 'Illuminated modern city hall rotunda and neighborhood plaza at blue hour dusk',
   },
   {
     id: 'train-lola',
-    index: '06',
+    index: '05',
     name: 'Train Lola',
     role: 'Personal Fitness Agent',
     category: 'Health & Fitness',
@@ -403,15 +337,12 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
       { label: 'Platform Type', value: 'Personal Fitness Agent' },
       { label: 'Highlight', value: 'Custom Weekly Plans & Partner Sync' },
     ],
-    imageUrl: BRAND_ASSETS.healthVitalityImage,
-    imageAlt: 'Architectural wellness pavilion reflecting calm evening light representing Train Lola',
-    accentTone: 'gold',
-    starterPrompt:
-      'How does Train Lola build weekly workout plans and social accountability?',
+    imageUrl: BRAND_ASSETS.trainLolaImage,
+    imageAlt: 'Minimalist dark slate boutique fitness studio lit by warm golden afternoon sunlight',
   },
   {
     id: 'credit-fixer',
-    index: '07',
+    index: '06',
     name: 'Credit Fixer',
     role: 'Credit Repair Agent',
     category: 'Finance & Credit',
@@ -460,15 +391,12 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
       { label: 'Platform Type', value: 'Credit Repair Agent' },
       { label: 'Best For', value: 'Consumers auditing & rebuilding credit' },
     ],
-    imageUrl: BRAND_ASSETS.financeLearningImage,
-    imageAlt: 'Dark sapphire glass prisms and brushed gold structural inlays representing Credit Fixer',
-    accentTone: 'blue',
-    starterPrompt:
-      'How does Credit Fixer help everyday people audit reports and plan credit repair?',
+    imageUrl: BRAND_ASSETS.creditFixerImage,
+    imageAlt: 'Navy leather ledger and brushed brass desk organizer on dark architectural slate',
   },
   {
     id: 'sentinel',
-    index: '08',
+    index: '07',
     name: 'Sentinel',
     role: 'Personal Trading Agent',
     category: 'Finance & Credit',
@@ -519,15 +447,12 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     ],
     notice:
       'Sentinel Trading is an educational AI market research tool with cited sources; it does not provide personalized investment, tax, or financial advice.',
-    imageUrl: BRAND_ASSETS.financeLearningImage,
-    imageAlt: 'Precision navy prisms and gold plates representing Sentinel Trading market research',
-    accentTone: 'gold',
-    starterPrompt:
-      'How does Sentinel Trading approach AI market research with cited sources?',
+    imageUrl: BRAND_ASSETS.sentinelImage,
+    imageAlt: 'Dark sapphire glass prisms set into brushed gold structural plates',
   },
   {
     id: 'letsvibeai',
-    index: '09',
+    index: '08',
     name: 'LetsVibeAI',
     role: 'AI Training Platform',
     category: 'AI Education',
@@ -576,15 +501,51 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
       { label: 'Curriculum', value: '10 Free Hands-On Modules' },
       { label: 'Format', value: 'Self-Paced + Build Nights & Coaching' },
     ],
-    imageUrl: BRAND_ASSETS.agentImage,
-    imageAlt: 'Precision architectural hardware dial representing LetsVibeAI craft and training',
-    accentTone: 'blue',
-    starterPrompt:
-      'What does the free 10-module curriculum on LetsVibeAI teach non-coders?',
+    imageUrl: BRAND_ASSETS.letsVibeAiImage,
+    imageAlt: 'Modern software creator studio desk at blue hour illuminated by a warm brass task lamp',
   },
 ];
 
-export const SLIDER_PRODUCTS = MONARCH_PRODUCTS.filter((p) => p.id !== 'monarch-agent');
+export const VERTICAL_OFFERINGS: Array<{
+  index: string;
+  title: string;
+  category: Exclude<ProductCategory, 'All'>;
+  platformsLabel: string;
+  summary: string;
+}> = [
+  {
+    index: '01',
+    title: 'Law & Civic Access',
+    category: 'Law & Civic',
+    platformsLabel: 'Legalus · GovServe · Civic Pie',
+    summary:
+      'Pro se legal organization, unified government agency lookup, and nonpartisan hyperlocal district tracking built directly on public clarity.',
+  },
+  {
+    index: '02',
+    title: 'Health & Personal Vitality',
+    category: 'Health & Fitness',
+    platformsLabel: 'Healthie · Train Lola',
+    summary:
+      'Verified 50-state free and sliding-scale clinic discovery paired with personalized AI workout programming and real-world partner accountability.',
+  },
+  {
+    index: '03',
+    title: 'Personal Finance & Credit',
+    category: 'Finance & Credit',
+    platformsLabel: 'Credit Fixer · Sentinel',
+    summary:
+      'Consumer-first credit report stewardship alongside cited-source AI market research designed for calm, independent financial decisions.',
+  },
+  {
+    index: '04',
+    title: 'AI Craft & Literacy',
+    category: 'AI Education',
+    platformsLabel: 'LetsVibeAI',
+    summary:
+      'Free hands-on curriculum and builder workshops taking everyday creators from an initial idea to a real shipped product using modern AI agents.',
+  },
+];
 
 export const PHILOSOPHY_PILLARS = [
   {
@@ -616,17 +577,12 @@ export const FAQ_ITEMS = [
       'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc., led by President and Founder Patrick Diamitani. We own and operate a portfolio of vertical AI applications and public directories designed to help everyday people put super intelligence to practical use across law, healthcare, government, civic life, fitness, credit, market research, and AI training.',
   },
   {
-    question: 'How do I access each Monarch product?',
+    question: 'How do I access each Monarch platform?',
     answer:
-      'Each vertical platform runs as its own dedicated web application. Click any product in the Tools & Platforms slider or Portfolio directory to read our full writeup and click its direct external link to launch the live site. You can also talk to Monarch Agent directly on this site for instant routing.',
+      'Each vertical platform runs as its own dedicated web application. Click any platform in our Featured Platforms slider, the Platforms directory, or the Compare matrix to read our complete writeup and follow the direct external link straight to the live site.',
   },
   {
-    question: 'What is the Monarch Agent & Lifestyle Dashboard?',
-    answer:
-      'Monarch Agent is our flagship personal assistant and command hub connecting the entire Monarch ecosystem. Right here on the website, you can chat live with Monarch Agent to ask questions about any platform, get oriented on everyday challenges, and jump directly to the tool that fits your situation.',
-  },
-  {
-    question: 'Are Monarch’s directories like Healthie and Civic Pie free to use?',
+    question: 'Are directories like Healthie and Civic Pie free to use?',
     answer:
       'Yes. Healthie is a public nationwide directory of verified free clinics, sliding-scale FQHCs, and 501(r) hospital Charity Care programs across all 50 states and DC, and Civic Pie is a free, nonpartisan, public-data-only hyperlocal civic platform requiring no account. LetsVibeAI also provides its complete 10-module core AI training curriculum for free.',
   },
@@ -636,35 +592,12 @@ export const FAQ_ITEMS = [
       'No. Sentinel Trading is an educational AI market research tool built around cited sources—it does not offer personalized investment advice. Likewise, Legalus is a pro se legal information and case organization agent designed to help self-represented individuals stay prepared, not formal legal representation by a licensed attorney.',
   },
   {
-    question: 'How can partners, press, or builders connect with Diamitani Industries, Inc.?',
+    question: 'How can partners, press, or organizations connect with Diamitani Industries, Inc.?',
     answer:
-      'Use the Contact section on this site to send an inquiry regarding partnerships, media, enterprise AI workshops through LetsVibeAI, or Monarch Super Intelligent Holdings initiatives.',
+      'Visit our Contact page to send an inquiry regarding partnerships, media coverage, community health or civic rollouts, or team AI workshops through LetsVibeAI.',
   },
 ];
 
 export function getProductById(id: string): MonarchProduct | undefined {
   return MONARCH_PRODUCTS.find((product) => product.id === id);
-}
-
-export function findMentionedProducts(text: string): MonarchProduct[] {
-  const lower = text.toLowerCase();
-  const matchers: Array<{ id: string; terms: string[] }> = [
-    { id: 'legalus', terms: ['legalus', 'lex.longlivemonarch.com', 'pro se'] },
-    { id: 'healthie', terms: ['healthie', 'healthie.longlivemonarch.com', 'free clinic'] },
-    { id: 'govserve', terms: ['govserve', 'gov serve', 'gov.longlivemonarch.com'] },
-    { id: 'civic-pie', terms: ['civic pie', 'civicpie', 'civicpie.com'] },
-    { id: 'train-lola', terms: ['train lola', 'trainlola', 'lola'] },
-    { id: 'credit-fixer', terms: ['credit fixer', 'credit.longlivemonarch.com', 'credit repair'] },
-    { id: 'sentinel', terms: ['sentinel', 'sentinel.longlivemonarch.com'] },
-    { id: 'letsvibeai', terms: ['letsvibeai', 'lets vibe ai', 'letsvibeai.com', 'vibe coding'] },
-  ];
-
-  const found: MonarchProduct[] = [];
-  for (const matcher of matchers) {
-    if (matcher.terms.some((t) => lower.includes(t))) {
-      const product = getProductById(matcher.id);
-      if (product) found.push(product);
-    }
-  }
-  return found.slice(0, 3);
 }

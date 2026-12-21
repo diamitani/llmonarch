@@ -8,7 +8,9 @@ import {
 } from '../data/monarchCatalog';
 
 interface PhilosophyContactViewProps {
-  onOpenAgent: () => void;
+  mode: 'about' | 'contact';
+  onExplorePlatforms: () => void;
+  onGoToContact: () => void;
 }
 
 interface ContactFormState {
@@ -25,7 +27,11 @@ const INITIAL_FORM: ContactFormState = {
   message: '',
 };
 
-export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProps) {
+export function PhilosophyContactView({
+  mode,
+  onExplorePlatforms,
+  onGoToContact,
+}: PhilosophyContactViewProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormState, string>>>({});
@@ -67,18 +73,207 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
     setForm(INITIAL_FORM);
   };
 
+  if (mode === 'contact') {
+    return (
+      <div className="bg-[#060D1F]">
+        {/* Director 2 / Velmoraine Contact Card Section */}
+        <section className="py-16 lg:py-24">
+          <div className="mx-auto max-w-[1280px] px-6">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <p className="mb-3 text-[13px] font-medium text-[#D4AF37]">
+                  Contact · {COMPANY_INFO.parentCompany}
+                </p>
+                <h1 className="font-display text-4xl font-semibold tracking-tight text-[#F4F7FC] sm:text-5xl lg:leading-[1.08]">
+                  Let’s start a conversation.
+                </h1>
+                <p className="mt-5 text-base leading-relaxed text-[#C6D4EA]">
+                  Reach out to Monarch Super Intelligent Holdings for holding company
+                  partnerships, media inquiries, community rollouts for Healthie or Civic
+                  Pie, or AI builder workshops through LetsVibeAI.
+                </p>
+
+                <div className="mt-10 rounded-2xl border border-[#A9C7F2]/14 bg-[#0C1B3A] p-7">
+                  <div className="flex items-center gap-4 border-b border-[#A9C7F2]/12 pb-5">
+                    <img
+                      src={BRAND_ASSETS.logoMark}
+                      alt="Monarch winged lions emblem"
+                      className="h-12 w-12 object-contain"
+                    />
+                    <div>
+                      <p className="font-display text-base font-semibold text-[#F4F7FC]">
+                        {COMPANY_INFO.name}
+                      </p>
+                      <p className="text-xs text-[#A9C7F2]">{COMPANY_INFO.motto}</p>
+                    </div>
+                  </div>
+
+                  <dl className="mt-5 space-y-4 text-sm">
+                    <div>
+                      <dt className="text-xs text-[#9BB0CF]">Owned &amp; Operated By</dt>
+                      <dd className="mt-0.5 font-medium text-[#F4F7FC]">
+                        {COMPANY_INFO.parentCompany}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-[#9BB0CF]">President &amp; Founder</dt>
+                      <dd className="mt-0.5 font-medium text-[#F4F7FC]">
+                        {COMPANY_INFO.founderName}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-[#9BB0CF]">Holding Company Mantra</dt>
+                      <dd className="mt-0.5 font-medium text-[#D4AF37]">
+                        “{COMPANY_INFO.secondaryMantra}”
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="rounded-2xl border border-[#A9C7F2]/18 bg-[#0C1B3A] p-8 sm:p-10">
+                  {submittedReceipt ? (
+                    <div className="py-8">
+                      <CheckCircle2 className="h-10 w-10 text-[#D4AF37]" />
+                      <h2 className="mt-4 font-display text-2xl font-semibold text-[#F4F7FC]">
+                        Message received, {submittedReceipt.name}
+                      </h2>
+                      <p className="mt-2.5 max-w-[54ch] text-sm leading-relaxed text-[#B8C7E0]">
+                        Your inquiry regarding{' '}
+                        <span className="text-[#F4F7FC]">{submittedReceipt.topic}</span> was
+                        confirmed at {submittedReceipt.timestamp}. Thank you for connecting
+                        with Monarch Super Intelligent Holdings and Diamitani Industries,
+                        Inc.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setSubmittedReceipt(null)}
+                        className="mt-7 inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#A9C7F2]/24 px-5 py-2.5 text-sm font-medium text-[#F4F7FC] hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+                      >
+                        Send another message
+                      </button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="contact-name"
+                            className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
+                          >
+                            Full Name
+                          </label>
+                          <input
+                            id="contact-name"
+                            type="text"
+                            value={form.name}
+                            onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            placeholder="Jordan Taylor"
+                            className="min-h-[46px] w-full rounded-lg border border-[#A9C7F2]/20 bg-[#060D1F] px-4 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
+                          />
+                          {errors.name && (
+                            <p className="mt-1.5 text-xs text-amber-300">{errors.name}</p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="contact-email"
+                            className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
+                          >
+                            Email Address
+                          </label>
+                          <input
+                            id="contact-email"
+                            type="email"
+                            value={form.email}
+                            onChange={(e) => setForm({ ...form, email: e.target.value })}
+                            placeholder="you@domain.com"
+                            className="min-h-[46px] w-full rounded-lg border border-[#A9C7F2]/20 bg-[#060D1F] px-4 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
+                          />
+                          {errors.email && (
+                            <p className="mt-1.5 text-xs text-amber-300">{errors.email}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="contact-topic"
+                          className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
+                        >
+                          Inquiry Topic
+                        </label>
+                        <select
+                          id="contact-topic"
+                          value={form.topic}
+                          onChange={(e) => setForm({ ...form, topic: e.target.value })}
+                          className="min-h-[46px] w-full rounded-lg border border-[#A9C7F2]/20 bg-[#060D1F] px-4 text-sm text-[#F4F7FC] focus:border-[#D4AF37] focus:outline-none"
+                        >
+                          <option value="General Inquiry">General Inquiry</option>
+                          <option value="Partnership & Press">Partnership &amp; Press</option>
+                          <option value="Monarch Portfolio Platform">
+                            Monarch Portfolio Platform
+                          </option>
+                          <option value="LetsVibeAI Team Training">
+                            LetsVibeAI Team Training
+                          </option>
+                          <option value="Diamitani Industries, Inc.">
+                            Diamitani Industries, Inc.
+                          </option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="contact-message"
+                          className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
+                        >
+                          Message
+                        </label>
+                        <textarea
+                          id="contact-message"
+                          rows={5}
+                          value={form.message}
+                          onChange={(e) => setForm({ ...form, message: e.target.value })}
+                          placeholder="Tell us how we can collaborate or support your community..."
+                          className="w-full rounded-lg border border-[#A9C7F2]/20 bg-[#060D1F] p-4 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
+                        />
+                        {errors.message && (
+                          <p className="mt-1.5 text-xs text-amber-300">{errors.message}</p>
+                        )}
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#D4AF37] px-7 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors duration-150 hover:bg-[#E5C158]"
+                      >
+                        Send Message
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-[#060D1F]">
-      {/* Holding Company Manifesto Hero */}
-      <section className="border-b border-[#A9C7F2]/14 py-16 lg:py-24">
+      {/* Director 2 / Velmoraine About Hero */}
+      <section className="border-b border-[#A9C7F2]/12 py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
-              <p className="mb-3 text-sm font-medium text-[#A9C7F2]">
-                {COMPANY_INFO.parentCompany} · Holding Company Philosophy
+              <p className="mb-3 text-[13px] font-medium text-[#D4AF37]">
+                About · {COMPANY_INFO.parentCompany}
               </p>
-              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#F4F7FC] sm:text-5xl lg:text-[56px] lg:leading-[1.06]">
-                {COMPANY_INFO.primaryMantra}
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#F4F7FC] sm:text-5xl lg:text-[60px] lg:leading-[1.06]">
+                {COMPANY_INFO.primaryMantra}.
               </h1>
               <p className="mt-6 max-w-[66ch] text-base leading-relaxed text-[#C6D4EA] sm:text-lg">
                 {COMPANY_INFO.overview}
@@ -87,13 +282,13 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
                 {COMPANY_INFO.advocacy}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[#A9C7F2]/14 pt-6 text-sm text-[#D8E2F2]">
+              <div className="mt-8 flex flex-wrap items-center gap-8 border-t border-[#A9C7F2]/14 pt-6 text-sm text-[#D8E2F2]">
                 <div>
                   <span className="block text-xs text-[#9BB0CF]">Holding Company</span>
                   <span className="font-medium text-[#F4F7FC]">{COMPANY_INFO.name}</span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[#9BB0CF]">Owned & Operated By</span>
+                  <span className="block text-xs text-[#9BB0CF]">Owned &amp; Operated By</span>
                   <span className="font-medium text-[#F4F7FC]">
                     {COMPANY_INFO.parentCompany}
                   </span>
@@ -108,7 +303,7 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
             </div>
 
             <div className="lg:col-span-4">
-              <div className="flex flex-col items-center rounded-lg border border-[#A9C7F2]/18 bg-[#0C1B3A] p-8 text-center">
+              <div className="flex flex-col items-center rounded-2xl border border-[#A9C7F2]/18 bg-[#0C1B3A] p-8 text-center">
                 <img
                   src={BRAND_ASSETS.logoLockup}
                   alt="Monarch winged lions lockup"
@@ -122,10 +317,10 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
                 </p>
                 <button
                   type="button"
-                  onClick={onOpenAgent}
+                  onClick={onExplorePlatforms}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#D4AF37] hover:text-[#E5C158]"
                 >
-                  <span>Speak with Monarch Agent</span>
+                  <span>Explore All Eight Platforms</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
@@ -134,12 +329,12 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
         </div>
       </section>
 
-      {/* Four editorial pillars */}
-      <section className="border-b border-[#A9C7F2]/14 py-16 lg:py-24">
+      {/* Our Values (4 Pillars) */}
+      <section className="border-b border-[#A9C7F2]/12 bg-[#08132B] py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="mb-12 max-w-2xl">
-            <p className="mb-2.5 text-sm font-medium text-[#A9C7F2]">
-              Guiding Principles
+            <p className="mb-2.5 text-[13px] font-medium text-[#D4AF37]">
+              Our Values
             </p>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F4F7FC] sm:text-4xl">
               Why we build vertical AI for everyday people
@@ -150,7 +345,7 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
             {PHILOSOPHY_PILLARS.map((pillar) => (
               <article
                 key={pillar.index}
-                className="rounded-lg border border-[#A9C7F2]/14 bg-[#0C1B3A] p-8"
+                className="rounded-2xl border border-[#A9C7F2]/14 bg-[#0C1B3A] p-8"
               >
                 <p className="mb-3 font-mono text-xs tabular-nums text-[#D4AF37]">
                   {pillar.index}.
@@ -167,20 +362,18 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
         </div>
       </section>
 
-      {/* Hitbox-style Single-Open FAQ Accordion */}
-      <section className="border-b border-[#A9C7F2]/14 py-16 lg:py-24">
+      {/* Single-Open FAQ */}
+      <section className="border-b border-[#A9C7F2]/12 py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="mb-2.5 text-sm font-medium text-[#A9C7F2]">
-                Frequently Asked Questions
-              </p>
+              <p className="mb-2.5 text-[13px] font-medium text-[#D4AF37]">FAQ</p>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F4F7FC]">
-                Clear answers about Monarch
+                Questions, answered clearly.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#B8C7E0]">
-                How our holding company works, how to launch each vertical platform, and how
-                we keep people in command.
+                How Monarch Super Intelligent Holdings operates and how each vertical
+                platform serves everyday users.
               </p>
             </div>
 
@@ -194,7 +387,7 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
                         type="button"
                         onClick={() => handleFaqToggle(idx)}
                         aria-expanded={isOpen}
-                        className="flex min-h-[64px] w-full items-center justify-between gap-6 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4AF37]"
+                        className="flex min-h-[64px] w-full items-center justify-between gap-6 py-5 text-left"
                       >
                         <span className="font-display text-base font-medium text-[#F4F7FC] sm:text-lg">
                           {item.question}
@@ -220,167 +413,26 @@ export function PhilosophyContactView({ onOpenAgent }: PhilosophyContactViewProp
         </div>
       </section>
 
-      {/* Validated Client-Side Contact Section */}
-      <section id="contact-section" className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="mb-2.5 text-sm font-medium text-[#A9C7F2]">
-                Contact · {COMPANY_INFO.parentCompany}
+      {/* Bottom CTA Banner */}
+      <section className="px-4 py-16 sm:px-6 lg:py-20">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="flex flex-col gap-6 rounded-2xl border border-[#D4AF37]/28 bg-[#0C1B3A] p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="mb-2 text-[13px] font-medium text-[#D4AF37]">
+                Connect with Leadership
               </p>
-              <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F4F7FC] sm:text-4xl">
-                Connect with Monarch Super Intelligent Holdings
+              <h2 className="font-display text-2xl font-semibold text-[#F4F7FC] sm:text-3xl">
+                Ready to connect with Diamitani Industries, Inc.?
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#B8C7E0] sm:text-base">
-                Reach out regarding holding company partnerships, media inquiries, community
-                rollouts for Healthie or Civic Pie, or team AI workshops through LetsVibeAI.
-              </p>
-
-              <dl className="mt-8 space-y-4 border-t border-[#A9C7F2]/14 pt-6 text-sm">
-                <div>
-                  <dt className="text-xs text-[#9BB0CF]">Corporate Entity</dt>
-                  <dd className="mt-0.5 font-medium text-[#F4F7FC]">
-                    {COMPANY_INFO.name}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-[#9BB0CF]">Parent Organization</dt>
-                  <dd className="mt-0.5 font-medium text-[#F4F7FC]">
-                    {COMPANY_INFO.parentCompany}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-[#9BB0CF]">President & Founder</dt>
-                  <dd className="mt-0.5 font-medium text-[#F4F7FC]">
-                    {COMPANY_INFO.founderName}
-                  </dd>
-                </div>
-              </dl>
             </div>
-
-            <div className="lg:col-span-7">
-              <div className="rounded-lg border border-[#A9C7F2]/16 bg-[#0C1B3A] p-7 sm:p-9">
-                {submittedReceipt ? (
-                  <div className="py-6">
-                    <CheckCircle2 className="h-9 w-9 text-[#D4AF37]" />
-                    <h3 className="mt-4 font-display text-2xl font-semibold text-[#F4F7FC]">
-                      Message received, {submittedReceipt.name}
-                    </h3>
-                    <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-[#B8C7E0]">
-                      Your inquiry regarding{' '}
-                      <span className="text-[#F4F7FC]">{submittedReceipt.topic}</span> was
-                      confirmed at {submittedReceipt.timestamp}. Thank you for connecting
-                      with Monarch Super Intelligent Holdings and Diamitani Industries, Inc.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setSubmittedReceipt(null)}
-                      className="mt-6 inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#A9C7F2]/24 px-5 py-2 text-sm font-medium text-[#F4F7FC] hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
-                    >
-                      Send another message
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="contact-name"
-                          className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
-                        >
-                          Full Name
-                        </label>
-                        <input
-                          id="contact-name"
-                          type="text"
-                          value={form.name}
-                          onChange={(e) => setForm({ ...form, name: e.target.value })}
-                          placeholder="Jordan Taylor"
-                          className="min-h-[44px] w-full rounded-md border border-[#A9C7F2]/20 bg-[#060D1F] px-3.5 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
-                        />
-                        {errors.name && (
-                          <p className="mt-1.5 text-xs text-amber-300">{errors.name}</p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="contact-email"
-                          className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
-                        >
-                          Email Address
-                        </label>
-                        <input
-                          id="contact-email"
-                          type="email"
-                          value={form.email}
-                          onChange={(e) => setForm({ ...form, email: e.target.value })}
-                          placeholder="you@domain.com"
-                          className="min-h-[44px] w-full rounded-md border border-[#A9C7F2]/20 bg-[#060D1F] px-3.5 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
-                        />
-                        {errors.email && (
-                          <p className="mt-1.5 text-xs text-amber-300">{errors.email}</p>
-                        )}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-topic"
-                        className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
-                      >
-                        Inquiry Topic
-                      </label>
-                      <select
-                        id="contact-topic"
-                        value={form.topic}
-                        onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                        className="min-h-[44px] w-full rounded-md border border-[#A9C7F2]/20 bg-[#060D1F] px-3.5 text-sm text-[#F4F7FC] focus:border-[#D4AF37] focus:outline-none"
-                      >
-                        <option value="General Inquiry">General Inquiry</option>
-                        <option value="Partnership & Press">Partnership & Press</option>
-                        <option value="Monarch Portfolio Platform">
-                          Monarch Portfolio Platform
-                        </option>
-                        <option value="LetsVibeAI Team Training">
-                          LetsVibeAI Team Training
-                        </option>
-                        <option value="Diamitani Industries, Inc.">
-                          Diamitani Industries, Inc.
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-message"
-                        className="mb-1.5 block text-xs font-medium text-[#D8E2F2]"
-                      >
-                        Message
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        rows={4}
-                        value={form.message}
-                        onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        placeholder="Tell us how we can collaborate or support your community..."
-                        className="w-full rounded-md border border-[#A9C7F2]/20 bg-[#060D1F] p-3.5 text-sm text-[#F4F7FC] placeholder:text-[#6B82A6] focus:border-[#D4AF37] focus:outline-none"
-                      />
-                      {errors.message && (
-                        <p className="mt-1.5 text-xs text-amber-300">{errors.message}</p>
-                      )}
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-md bg-[#D4AF37] px-6 py-2.5 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors duration-150 hover:bg-[#E5C158]"
-                    >
-                      Send Message
-                    </button>
-                  </form>
-                )}
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={onGoToContact}
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap hover:bg-[#E5C158] lg:self-auto"
+            >
+              <span>Get in Touch</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </section>

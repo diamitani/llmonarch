@@ -1,14 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Header, AppView } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { PlatformsDirectoryView } from './components/PlatformsDirectoryView';
 import { ProductDetailView } from './components/ProductDetailView';
-import { MonarchAgentView } from './components/MonarchAgentView';
 import { CompareView } from './components/CompareView';
 import { PhilosophyContactView } from './components/PhilosophyContactView';
 import { Footer } from './components/Footer';
 import {
   MONARCH_PRODUCTS,
-  MonarchProduct,
+  ProductCategory,
   getProductById,
 } from './data/monarchCatalog';
 
@@ -23,7 +23,7 @@ function parseHashLocation(): { view: AppView; productId: string | null } {
       return { view: 'product', productId: id };
     }
   }
-  if (raw === 'agent' || raw === 'compare' || raw === 'philosophy') {
+  if (raw === 'platforms' || raw === 'compare' || raw === 'about' || raw === 'contact') {
     return { view: raw, productId: null };
   }
   return { view: 'home', productId: null };
@@ -35,8 +35,7 @@ export default function App() {
   const [selectedProductId, setSelectedProductId] = useState<string | null>(
     initial.productId
   );
-  const [pendingAgentProduct, setPendingAgentProduct] =
-    useState<MonarchProduct | null>(null);
+  const [directoryCategory, setDirectoryCategory] = useState<ProductCategory>('All');
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -82,30 +81,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const askAgentAboutProduct = useCallback((product: MonarchProduct) => {
-    setPendingAgentProduct(product);
-    setActiveView('agent');
+  const openCategory = useCallback((category: ProductCategory) => {
+    setDirectoryCategory(category);
+    setActiveView('platforms');
     setSelectedProductId(null);
-    syncHash('#agent');
+    syncHash('#platforms');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const askAgentWithPrompt = useCallback((prompt: string) => {
-    const syntheticProduct: MonarchProduct = {
-      ...MONARCH_PRODUCTS[0],
-      id: `custom-${Date.now()}`,
-      name: 'Monarch Agent',
-      starterPrompt: prompt,
-    };
-    setPendingAgentProduct(syntheticProduct);
-    setActiveView('agent');
-    setSelectedProductId(null);
-    syncHash('#agent');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const clearPendingAgentContext = useCallback(() => {
-    setPendingAgentProduct(null);
   }, []);
 
   const selectedProduct = selectedProductId
@@ -121,37 +102,45 @@ export default function App() {
           <HomeView
             onSelectProduct={openProduct}
             onNavigate={navigate}
-            onAskAgentWithPrompt={askAgentWithPrompt}
-            onAskAgentAboutProduct={askAgentAboutProduct}
+            onOpenCategory={openCategory}
+          />
+        )}
+
+        {activeView === 'platforms' && (
+          <PlatformsDirectoryView
+            activeCategory={directoryCategory}
+            onChangeCategory={setDirectoryCategory}
+            onSelectProduct={openProduct}
+            onNavigateContact={() => navigate('contact')}
           />
         )}
 
         {activeView === 'product' && (
           <ProductDetailView
             product={selectedProduct}
-            onBack={() => navigate('home', 'portfolio-slider')}
-            onSelectProduct={openProduct}
-            onAskAgent={askAgentAboutProduct}
-          />
-        )}
-
-        {activeView === 'agent' && (
-          <MonarchAgentView
-            initialProductContext={pendingAgentProduct}
-            onClearInitialContext={clearPendingAgentContext}
+            onBack={() => navigate('platforms')}
             onSelectProduct={openProduct}
           />
         )}
 
         {activeView === 'compare' && (
-          <CompareView
-            onSelectProduct={openProduct}
-            onAskAgent={askAgentAboutProduct}
+          <CompareView onSelectProduct={openProduct} />
+        )}
+
+        {activeView === 'about' && (
+          <PhilosophyContactView
+            mode="about"
+            onExplorePlatforms={() => openCategory('All')}
+            onGoToContact={() => navigate('contact')}
           />
         )}
 
-        {activeView === 'philosophy' && (
-          <PhilosophyContactView onOpenAgent={() => navigate('agent')} />
+        {activeView === 'contact' && (
+          <PhilosophyContactView
+            mode="contact"
+            onExplorePlatforms={() => openCategory('All')}
+            onGoToContact={() => navigate('contact')}
+          />
         )}
       </main>
 
