@@ -1,0 +1,6 @@
+{
+  "name": "Monarch Super Intelligent Holdings",
+  "description": "Monarch Super Intelligent Holdings, owned and operated by Diamitani Industries, Inc. Super intelligence to rule your kingdom — vertical consumer AI applications and Monarch Agent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
