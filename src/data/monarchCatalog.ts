@@ -39,7 +39,7 @@ export interface MonarchProduct {
 export const BRAND_ASSETS = {
   logoMark: '/assets/aistudio/logo-mark-light_4b5f19e6.png',
   logoLockup: '/assets/aistudio/logo-lockup-light_3943e7e8.png',
-  heroImage: '/src/assets/images/hero_monarch_sovereign_1797843891353.jpg',
+  heroImage: '/src/assets/images/hero_people_business_1797850022165.jpg',
   aboutPavilionImage: '/src/assets/images/spotlight_health_vitality_1797843893107.jpg',
   ctaAccentImage: '/src/assets/images/spotlight_monarch_agent_1797843891778.jpg',
   legalusImage: '/src/assets/images/platform_legalus_court_1797848661919.jpg',

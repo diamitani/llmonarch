@@ -50,10 +50,10 @@ export function HomeView({
             {!heroImgFailed ? (
               <img
                 src={BRAND_ASSETS.heroImage}
-                alt="Minimalist obsidian-navy civic landmark illuminated with brushed gold architectural lines at twilight"
+                alt="Diverse everyday professionals collaborating in a modern navy-and-gold sunlit architectural atrium"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-[72%_center] sm:object-center"
               />
             ) : (
               <div
@@ -65,13 +65,13 @@ export function HomeView({
               />
             )}
 
-            {/* Measured editorial scrim ensuring crisp WCAG AA legibility */}
+            {/* Measured editorial scrim ensuring crisp WCAG AA legibility while preserving warm human presence */}
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060D1F]/92 via-[#060D1F]/72 to-[#060D1F]/28"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060D1F]/94 via-[#060D1F]/72 to-[#060D1F]/18"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060D1F]/88 via-transparent to-[#060D1F]/20"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060D1F]/84 via-[#060D1F]/10 to-[#060D1F]/22"
               aria-hidden="true"
             />
 
