@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { MONARCH_PRODUCTS, ProductCategory } from '../data/monarchCatalog';
+import {
+  MONARCH_PRODUCTS,
+  PORTFOLIO_CATEGORIES,
+  ProductCategory,
+} from '../data/monarchCatalog';
 
 interface CompareViewProps {
   onSelectProduct: (productId: string) => void;
 }
 
-const CATEGORIES: ProductCategory[] = [
-  'All',
-  'Law & Civic',
-  'Health & Fitness',
-  'Finance & Credit',
-  'AI Education',
-];
+const CATEGORIES: ProductCategory[] = PORTFOLIO_CATEGORIES;
 
 export function CompareView({ onSelectProduct }: CompareViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('All');
@@ -34,8 +32,9 @@ export function CompareView({ onSelectProduct }: CompareViewProps) {
             Compare every Monarch platform.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#C6D4EA]">
-            Side-by-side overview of our eight vertical consumer web applications—filter by
-            domain, read any writeup, or launch directly to the live site.
+            Side-by-side overview of all {MONARCH_PRODUCTS.length} vertical consumer,
+            creator, and business web applications—filter by domain, read any writeup, or
+            launch directly to the live site.
           </p>
         </div>
 

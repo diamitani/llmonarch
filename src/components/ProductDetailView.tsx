@@ -21,7 +21,13 @@ export function ProductDetailView({
     MONARCH_PRODUCTS[(currentIdx - 1 + MONARCH_PRODUCTS.length) % MONARCH_PRODUCTS.length];
   const nextProduct =
     MONARCH_PRODUCTS[(currentIdx + 1) % MONARCH_PRODUCTS.length];
-  const related = MONARCH_PRODUCTS.filter((item) => item.id !== product.id).slice(0, 3);
+  const sameCategory = MONARCH_PRODUCTS.filter(
+    (item) => item.id !== product.id && item.category === product.category
+  );
+  const otherCategory = MONARCH_PRODUCTS.filter(
+    (item) => item.id !== product.id && item.category !== product.category
+  );
+  const related = [...sameCategory, ...otherCategory].slice(0, 3);
 
   return (
     <div className="bg-[#060D1F]">

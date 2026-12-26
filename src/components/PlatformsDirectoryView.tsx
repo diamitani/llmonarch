@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   COMPANY_INFO,
   MONARCH_PRODUCTS,
+  PORTFOLIO_CATEGORIES,
   ProductCategory,
 } from '../data/monarchCatalog';
 import { ProductVisualPlate } from './ProductVisualPlate';
@@ -13,13 +14,7 @@ interface PlatformsDirectoryViewProps {
   onNavigateContact: () => void;
 }
 
-const DIRECTORY_CATEGORIES: ProductCategory[] = [
-  'All',
-  'Law & Civic',
-  'Health & Fitness',
-  'Finance & Credit',
-  'AI Education',
-];
+const DIRECTORY_CATEGORIES: ProductCategory[] = PORTFOLIO_CATEGORIES;
 
 export function PlatformsDirectoryView({
   activeCategory,

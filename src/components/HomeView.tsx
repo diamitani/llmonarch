@@ -151,10 +151,10 @@ export function HomeView({
           <div className="mt-14 grid grid-cols-2 gap-6 border-t border-[#A9C7F2]/14 pt-10 lg:grid-cols-4">
             <div>
               <p className="font-display text-4xl font-semibold tabular-nums tracking-tight text-[#F4F7FC] sm:text-5xl">
-                08
+                {String(MONARCH_PRODUCTS.length).padStart(2, '0')}
               </p>
               <p className="mt-2 text-sm text-[#9BB0CF]">
-                Live Vertical Consumer Platforms
+                Live Vertical Platforms
               </p>
             </div>
             <div>
@@ -162,15 +162,15 @@ export function HomeView({
                 50 + DC
               </p>
               <p className="mt-2 text-sm text-[#9BB0CF]">
-                States Covered in Healthie Clinics
+                States in Healthie &amp; Stage Path
               </p>
             </div>
             <div>
               <p className="font-display text-4xl font-semibold tabular-nums tracking-tight text-[#F4F7FC] sm:text-5xl">
-                10
+                24,751
               </p>
               <p className="mt-2 text-sm text-[#9BB0CF]">
-                Free Hands-On Modules on LetsVibeAI
+                Curated Outlets on Submissionly
               </p>
             </div>
             <div>
@@ -178,7 +178,7 @@ export function HomeView({
                 100%
               </p>
               <p className="mt-2 text-sm text-[#9BB0CF]">
-                People-First Consumer Mission
+                People-First Consumer &amp; Creator Mission
               </p>
             </div>
           </div>
@@ -214,7 +214,7 @@ export function HomeView({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {VERTICAL_OFFERINGS.map((vertical) => (
               <article
                 key={vertical.index}

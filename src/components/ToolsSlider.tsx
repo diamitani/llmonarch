@@ -62,9 +62,9 @@ export function ToolsSlider({
               Tools worth a closer look.
             </h2>
             <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#B8C7E0]">
-              Explore our portfolio of eight vertical AI applications and public
-              directories—each engineered for everyday clarity and linked directly to its
-              live destination.
+              Explore our portfolio of {products.length} vertical AI applications,
+              creator tools, business platforms, and public directories—each linked
+              directly to its live destination.
             </p>
           </div>
 

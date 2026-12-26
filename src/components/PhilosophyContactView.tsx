@@ -4,6 +4,7 @@ import {
   BRAND_ASSETS,
   COMPANY_INFO,
   FAQ_ITEMS,
+  MONARCH_PRODUCTS,
   PHILOSOPHY_PILLARS,
 } from '../data/monarchCatalog';
 
@@ -363,7 +364,7 @@ export function PhilosophyContactView({
                   onClick={onExplorePlatforms}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#D4AF37] hover:text-[#E5C158]"
                 >
-                  <span>Explore All Eight Platforms</span>
+                  <span>Explore All {MONARCH_PRODUCTS.length} Platforms</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
