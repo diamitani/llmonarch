@@ -67,6 +67,7 @@ export const BRAND_ASSETS = {
   artistEpksImage: '/src/assets/images/platform_artistepks_presskit_1798274854795.jpg',
   enablyGtmImage: '/src/assets/images/platform_enably_gtm_1798274855737.jpg',
   submissionlyImage: '/src/assets/images/platform_submissionly_radio_1798274856634.jpg',
+  skillCoImage: '/src/assets/images/platform_skillco_library_1798439400000.jpg',
 };
 
 export const COMPANY_INFO = {
@@ -799,6 +800,42 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     imageUrl: BRAND_ASSETS.submissionlyImage,
     imageAlt: 'Independent radio curator adjusting an analog broadcast console bathed in warm amber light inside a twilight navy studio',
   },
+  {
+    id: 'skillco',
+    index: '14',
+    name: 'SkillCo',
+    role: 'Agent Skills Library',
+    category: 'AI Education',
+    platformType: 'AI Agent Skills Library',
+    statusLabel: 'Live Platform',
+    externalUrl: 'https://skillco.work',
+    displayDomain: 'skillco.work',
+    headline: 'Ready-to-install skills for your AI agent.',
+    shortSummary:
+      'A library of ready-to-install skills for your AI agent. Find the skill that does the job, download it, and drop it into Claude, Codex, or any agent that reads a SKILL.md.',
+    editorialWriteup: [
+      'An AI agent is only as good as what you teach it, and writing every skill from scratch takes time. SkillCo gives you a library of skills that are ready to install.',
+      'At skillco.work, say what you need, find the skill that does it, and download it.',
+      'Drop the skill into Claude, Codex, or any agent that reads a SKILL.md, then edit it to make it yours.',
+    ],
+    capabilities: [
+      { title: 'Skill Library', detail: 'Browse skills and find the one that fits the job.' },
+      { title: 'Download and Install', detail: 'Add a skill to Claude, Codex, or any agent that reads a SKILL.md.' },
+      { title: 'Yours to Edit', detail: 'Skills are plain files you can change to match how you work.' },
+    ],
+    everydayScenarios: [
+      'Giving your agent a new skill without writing it from scratch.',
+      'Adapting a downloaded skill to the way you or your team works.',
+    ],
+    specs: [
+      { label: 'Vertical', value: 'AI Agent Skills' },
+      { label: 'Live URL', value: 'skillco.work' },
+      { label: 'Works With', value: 'Claude, Codex & SKILL.md Agents' },
+      { label: 'Format', value: 'Downloadable Skills' },
+    ],
+    imageUrl: BRAND_ASSETS.skillCoImage,
+    imageAlt: 'A builder choosing a card from a wooden library catalog in a twilight navy-and-gold studio',
+  },
 ];
 
 export const VERTICAL_OFFERINGS: Array<{
@@ -852,7 +889,7 @@ export const VERTICAL_OFFERINGS: Array<{
     index: '06',
     title: 'AI Craft & Literacy',
     category: 'AI Education',
-    platformsLabel: 'LetsVibeAI',
+    platformsLabel: 'LetsVibeAI · SkillCo',
     summary:
       'Free hands-on curriculum and builder workshops taking everyday creators from an initial idea to a real shipped product using modern AI agents.',
   },
@@ -885,7 +922,7 @@ export const FAQ_ITEMS = [
   {
     question: 'What is Monarch Super Intelligent Holdings?',
     answer:
-      'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc., led by President and Founder Patrick Diamitani. We own and operate a portfolio of 13 vertical AI applications and directories spanning law, healthcare, government, civic life, fitness, credit, market research, independent artists, wearable art, business go-to-market, and AI training.',
+      'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc., led by President and Founder Patrick Diamitani. We own and operate a portfolio of 14 vertical AI applications and directories spanning law, healthcare, government, civic life, fitness, credit, market research, independent artists, wearable art, business go-to-market, and AI training.',
   },
   {
     question: 'How do I access each Monarch platform?',
