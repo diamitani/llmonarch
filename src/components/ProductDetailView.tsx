@@ -27,7 +27,10 @@ export function ProductDetailView({
   const otherCategory = MONARCH_PRODUCTS.filter(
     (item) => item.id !== product.id && item.category !== product.category
   );
-  const related = [...sameCategory, ...otherCategory].slice(0, 3);
+  // Keep the site-wide company order (Artispreneur first, Lex last).
+  const related = [...sameCategory, ...otherCategory]
+    .slice(0, 3)
+    .sort((a, b) => a.index.localeCompare(b.index));
 
   return (
     <div className="bg-[#FAF7F0]">
