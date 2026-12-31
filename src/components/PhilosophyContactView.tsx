@@ -375,6 +375,43 @@ export function PhilosophyContactView({
         </div>
       </section>
 
+      {/* Founder bio */}
+      <section id="founder" className="border-b border-[#14213D]/12 py-16 lg:py-24">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-6 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="mb-2.5 text-[13px] font-medium text-[#8A6A0F]">About the Founder</p>
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#14213D] sm:text-4xl">
+              {COMPANY_INFO.founderName}
+            </h2>
+            <p className="mt-2 text-sm text-[#5B6880]">{COMPANY_INFO.founderTitle} · Chicago</p>
+          </div>
+          <div className="max-w-[66ch] space-y-4 text-base leading-relaxed text-[#3A4763] sm:text-lg lg:col-span-8">
+            <p>
+              Patrick Diamitani is a builder working in AI, go-to-market and automation. He is the founder of
+              Artispreneur, SalesGency and LetsVibeAI, and leads Monarch through Diamitani Industries.
+            </p>
+            <p>
+              He is also an independent recording artist, performing as Pat Dia, and has produced the xlocal Music
+              Series since 2018. Living the admin, royalty and booking side of an independent career is why
+              artists come first at Monarch.
+            </p>
+            <p>
+              He has also worked in sales and business development with teams including
+              Groupon, Upwork, Asana and Uber for Business. He studied economics at St. John’s University.
+            </p>
+            <a
+              href="https://www.linkedin.com/in/diamitani"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#14213D] px-7 text-sm font-semibold text-[#FAF7F0] hover:bg-[#22345F]"
+            >
+              <span>Connect on LinkedIn</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Our Values (4 Pillars) */}
       <section className="border-b border-[#14213D]/12 bg-[#F1ECE0] py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-6">
