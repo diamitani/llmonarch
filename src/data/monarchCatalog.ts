@@ -938,7 +938,7 @@ export const PHILOSOPHY_PILLARS = [
   {
     index: '01',
     title: 'People-First Super Intelligence',
-    body: 'Frontier AI should not stay locked behind enterprise budgets or insider institutions. Every Monarch platform translates complex systems—law, medicine, municipal bureaucracy, credit, music booking, and go-to-market—into clear tools built for everyday people and builders.',
+    body: 'Frontier AI should not stay locked behind enterprise budgets or insider institutions. Every Monarch platform translates complex systems—music booking, medicine, go-to-market, credit, municipal bureaucracy, and law—into clear tools built for everyday people and builders.',
   },
   {
     index: '02',
@@ -948,7 +948,7 @@ export const PHILOSOPHY_PILLARS = [
   {
     index: '03',
     title: 'Vertical Depth Over Generic Noise',
-    body: 'Instead of one vague wrapper, Monarch Super Intelligent Holdings builds focused vertical applications engineered around real-world domains: pro se legal prep, 50-state clinics, civic records, fitness, credit, market research, independent artist tooling, custom ArtWear, business GTM, and AI training.',
+    body: 'Instead of one vague wrapper, Monarch Super Intelligent Holdings builds focused vertical applications engineered around real-world domains: independent artist tooling, custom ArtWear, 50-state clinics, AI training, business GTM, fitness, credit, market research, civic records, and pro se legal prep.',
   },
   {
     index: '04',

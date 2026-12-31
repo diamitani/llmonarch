@@ -139,8 +139,8 @@ export function HomeView({
 
             <div className="lg:col-span-6">
               <p className="max-w-[60ch] text-base leading-relaxed text-[#3A4763] sm:text-lg">
-                Everyday decisions about healthcare, courts, local government, credit,
-                markets, and personal well-being deserve clarity—not paywalls or
+                Everyday decisions about music careers, healthcare, personal well-being,
+                credit, markets, local government, and courts deserve clarity—not paywalls or
                 bureaucratic friction. Every platform in Monarch is built to hand real
                 capability straight to the individual.
               </p>
