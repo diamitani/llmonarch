@@ -30,20 +30,20 @@ export function ProductDetailView({
   const related = [...sameCategory, ...otherCategory].slice(0, 3);
 
   return (
-    <div className="bg-[#060D1F]">
+    <div className="bg-[#FAF7F0]">
       {/* Breadcrumb navigation */}
-      <div className="border-b border-[#A9C7F2]/12">
+      <div className="border-b border-[#14213D]/12">
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-6 py-4">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#9BB0CF] whitespace-nowrap transition-colors duration-150 hover:text-[#F4F7FC]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#5B6880] whitespace-nowrap transition-colors duration-150 hover:text-[#14213D]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Platforms</span>
           </button>
 
-          <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#9BB0CF]">
+          <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#5B6880]">
             <span>{product.index}</span>
             <span aria-hidden="true">/</span>
             <span>{product.category}</span>
@@ -129,37 +129,37 @@ export function ProductDetailView({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left column: Researched writeup, capabilities, scenarios */}
           <div className="lg:col-span-7">
-            <p className="mb-2.5 text-[13px] font-medium text-[#D4AF37]">
+            <p className="mb-2.5 text-[13px] font-medium text-[#8A6A0F]">
               Platform Writeup
             </p>
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F4F7FC] sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#14213D] sm:text-4xl">
               What {product.name} delivers
             </h2>
 
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#C6D4EA] max-w-[68ch]">
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#3A4763] max-w-[68ch]">
               {product.editorialWriteup.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
             {/* Key Capabilities */}
-            <div className="mt-14 border-t border-[#A9C7F2]/14 pt-12">
-              <h3 className="mb-6 font-display text-2xl font-semibold tracking-tight text-[#F4F7FC]">
+            <div className="mt-14 border-t border-[#14213D]/14 pt-12">
+              <h3 className="mb-6 font-display text-2xl font-semibold tracking-tight text-[#14213D]">
                 Core capabilities
               </h3>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {product.capabilities.map((cap, idx) => (
                   <div
                     key={cap.title}
-                    className="rounded-xl border border-[#A9C7F2]/14 bg-[#0C1B3A] p-6"
+                    className="rounded-xl border border-[#14213D]/14 bg-[#FFFFFF] p-6"
                   >
-                    <p className="mb-2 font-mono text-xs tabular-nums text-[#D4AF37]">
+                    <p className="mb-2 font-mono text-xs tabular-nums text-[#8A6A0F]">
                       0{idx + 1}.
                     </p>
-                    <h4 className="mb-2 font-display text-lg font-semibold text-[#F4F7FC]">
+                    <h4 className="mb-2 font-display text-lg font-semibold text-[#14213D]">
                       {cap.title}
                     </h4>
-                    <p className="text-sm leading-relaxed text-[#B8C7E0]">
+                    <p className="text-sm leading-relaxed text-[#45536E]">
                       {cap.detail}
                     </p>
                   </div>
@@ -168,17 +168,17 @@ export function ProductDetailView({
             </div>
 
             {/* Everyday scenarios */}
-            <div className="mt-14 border-t border-[#A9C7F2]/14 pt-12">
-              <h3 className="mb-6 font-display text-2xl font-semibold tracking-tight text-[#F4F7FC]">
+            <div className="mt-14 border-t border-[#14213D]/14 pt-12">
+              <h3 className="mb-6 font-display text-2xl font-semibold tracking-tight text-[#14213D]">
                 Built for everyday moments
               </h3>
-              <ol className="divide-y divide-[#A9C7F2]/12 border-y border-[#A9C7F2]/12">
+              <ol className="divide-y divide-[#14213D]/12 border-y border-[#14213D]/12">
                 {product.everydayScenarios.map((scenario, idx) => (
                   <li key={idx} className="flex gap-5 py-5">
-                    <span className="font-mono text-sm tabular-nums text-[#D4AF37] shrink-0">
+                    <span className="font-mono text-sm tabular-nums text-[#8A6A0F] shrink-0">
                       0{idx + 1}
                     </span>
-                    <p className="text-sm leading-relaxed text-[#D8E2F2] sm:text-base">
+                    <p className="text-sm leading-relaxed text-[#2E3B56] sm:text-base">
                       {scenario}
                     </p>
                   </li>
@@ -189,14 +189,14 @@ export function ProductDetailView({
 
           {/* Right column: Sticky Direct Launch & Specifications Rail */}
           <aside className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="rounded-2xl border border-[#A9C7F2]/18 bg-[#0C1B3A] p-7 sm:p-8">
-              <p className="text-[13px] font-medium text-[#D4AF37]">
+            <div className="rounded-2xl border border-[#14213D]/18 bg-[#FFFFFF] p-7 sm:p-8">
+              <p className="text-[13px] font-medium text-[#8A6A0F]">
                 Platform Overview
               </p>
-              <h3 className="mt-2 font-display text-2xl font-semibold text-[#F4F7FC]">
+              <h3 className="mt-2 font-display text-2xl font-semibold text-[#14213D]">
                 Launch {product.name}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#B8C7E0]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#45536E]">
                 {product.shortSummary}
               </p>
 
@@ -204,20 +204,20 @@ export function ProductDetailView({
                 href={product.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors duration-200 hover:bg-[#E5C158]"
+                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-3 text-sm font-semibold text-[#14213D] whitespace-nowrap transition-colors duration-200 hover:bg-[#E5C158]"
               >
                 <span>Open {product.displayDomain}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
 
-              <dl className="mt-8 divide-y divide-[#A9C7F2]/12 border-t border-[#A9C7F2]/12 text-sm">
+              <dl className="mt-8 divide-y divide-[#14213D]/12 border-t border-[#14213D]/12 text-sm">
                 {product.specs.map((spec) => (
                   <div
                     key={spec.label}
                     className="flex items-center justify-between gap-4 py-3.5"
                   >
-                    <dt className="text-[#9BB0CF]">{spec.label}</dt>
-                    <dd className="font-mono text-xs text-right text-[#F4F7FC]">
+                    <dt className="text-[#5B6880]">{spec.label}</dt>
+                    <dd className="font-mono text-xs text-right text-[#14213D]">
                       {spec.value}
                     </dd>
                   </div>
@@ -225,30 +225,30 @@ export function ProductDetailView({
               </dl>
 
               {product.notice && (
-                <p className="mt-6 border-t border-[#A9C7F2]/12 pt-5 text-xs leading-relaxed text-[#9BB0CF]">
+                <p className="mt-6 border-t border-[#14213D]/12 pt-5 text-xs leading-relaxed text-[#5B6880]">
                   {product.notice}
                 </p>
               )}
 
               {/* Previous / Next Platform quick switcher */}
-              <div className="mt-7 grid grid-cols-2 gap-3 border-t border-[#A9C7F2]/12 pt-5">
+              <div className="mt-7 grid grid-cols-2 gap-3 border-t border-[#14213D]/12 pt-5">
                 <button
                   type="button"
                   onClick={() => onSelectProduct(prevProduct.id)}
-                  className="flex flex-col items-start rounded-lg border border-[#A9C7F2]/14 bg-[#060D1F]/60 px-3.5 py-2.5 text-left transition-colors hover:border-[#D4AF37]/50"
+                  className="flex flex-col items-start rounded-lg border border-[#14213D]/14 bg-[#FAF7F0]/60 px-3.5 py-2.5 text-left transition-colors hover:border-[#D4AF37]/50"
                 >
-                  <span className="text-[11px] text-[#9BB0CF]">Previous</span>
-                  <span className="mt-0.5 text-xs font-semibold text-[#F4F7FC] truncate max-w-full">
+                  <span className="text-[11px] text-[#5B6880]">Previous</span>
+                  <span className="mt-0.5 text-xs font-semibold text-[#14213D] truncate max-w-full">
                     {prevProduct.name}
                   </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onSelectProduct(nextProduct.id)}
-                  className="flex flex-col items-end rounded-lg border border-[#A9C7F2]/14 bg-[#060D1F]/60 px-3.5 py-2.5 text-right transition-colors hover:border-[#D4AF37]/50"
+                  className="flex flex-col items-end rounded-lg border border-[#14213D]/14 bg-[#FAF7F0]/60 px-3.5 py-2.5 text-right transition-colors hover:border-[#D4AF37]/50"
                 >
-                  <span className="text-[11px] text-[#9BB0CF]">Next</span>
-                  <span className="mt-0.5 text-xs font-semibold text-[#F4F7FC] truncate max-w-full">
+                  <span className="text-[11px] text-[#5B6880]">Next</span>
+                  <span className="mt-0.5 text-xs font-semibold text-[#14213D] truncate max-w-full">
                     {nextProduct.name}
                   </span>
                 </button>
@@ -259,21 +259,21 @@ export function ProductDetailView({
       </section>
 
       {/* BAND 3 (Director 2 / Velmoraine): RELATED PLATFORMS */}
-      <section className="border-t border-[#A9C7F2]/12 bg-[#08132B] py-16 lg:py-20">
+      <section className="border-t border-[#14213D]/12 bg-[#F1ECE0] py-16 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="mb-10 flex items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-[13px] font-medium text-[#D4AF37]">
+              <p className="mb-2 text-[13px] font-medium text-[#8A6A0F]">
                 Related Platforms
               </p>
-              <h2 className="font-display text-2xl font-semibold text-[#F4F7FC] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold text-[#14213D] sm:text-3xl">
                 More from Monarch Super Intelligent Holdings
               </h2>
             </div>
             <button
               type="button"
               onClick={onBack}
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-[#D4AF37] hover:text-[#E5C158]"
+              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-[#8A6A0F] hover:text-[#6F540A]"
             >
               <span>All Platforms</span>
               <ArrowRight className="h-4 w-4" />
@@ -284,7 +284,7 @@ export function ProductDetailView({
             {related.map((item) => (
               <article
                 key={item.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#A9C7F2]/14 bg-[#0C1B3A] transition-transform duration-200 monarch-ease hover:-translate-y-1 hover:border-[#D4AF37]/45"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#14213D]/14 bg-[#FFFFFF] transition-transform duration-200 monarch-ease hover:-translate-y-1 hover:border-[#D4AF37]/45"
               >
                 <button
                   type="button"
@@ -296,7 +296,7 @@ export function ProductDetailView({
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <div className="mb-2 flex items-center gap-2 text-xs text-[#9BB0CF]">
+                    <div className="mb-2 flex items-center gap-2 text-xs text-[#5B6880]">
                       <span>{item.category}</span>
                       <span aria-hidden="true">·</span>
                       <span>{item.role}</span>
@@ -304,20 +304,20 @@ export function ProductDetailView({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(item.id)}
-                      className="mb-2 block text-left font-display text-xl font-semibold text-[#F4F7FC] group-hover:text-[#E5C158]"
+                      className="mb-2 block text-left font-display text-xl font-semibold text-[#14213D] group-hover:text-[#6F540A]"
                     >
                       {item.name}
                     </button>
-                    <p className="text-sm leading-relaxed text-[#B8C7E0]">
+                    <p className="text-sm leading-relaxed text-[#45536E]">
                       {item.shortSummary}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#A9C7F2]/12 pt-4">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#14213D]/12 pt-4">
                     <button
                       type="button"
                       onClick={() => onSelectProduct(item.id)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F4F7FC] hover:text-[#D4AF37]"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14213D] hover:text-[#8A6A0F]"
                     >
                       <span>Read Writeup</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -326,7 +326,7 @@ export function ProductDetailView({
                       href={item.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#D4AF37] hover:text-[#E5C158]"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#8A6A0F] hover:text-[#6F540A]"
                     >
                       <span>Visit Site</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

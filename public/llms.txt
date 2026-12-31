@@ -1,7 +1,8 @@
 # Monarch Super Intelligent Holdings
 
-> Explore Monarch’s family of apps, including tools for legal research, health care access, civic information, and AI learning.
+> Explore Monarch’s family of apps, led by Artispreneur for independent artists, with tools for health care access, health care access, civic information, and AI learning, and legal research.
 
 ## Start here
 
 - [Monarch home and product directory](https://www.longlivemonarch.com/)
+- [Artispreneur (featured company)](https://www.artispreneur.com): AI manager and label workspace for independent artists.

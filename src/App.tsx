@@ -94,7 +94,7 @@ export default function App() {
     : MONARCH_PRODUCTS[0];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#060D1F] text-[#F4F7FC]">
+    <div className="flex min-h-screen flex-col bg-[#FAF7F0] text-[#14213D]">
       <Header activeView={activeView} onNavigate={navigate} />
 
       <main className="flex-1">

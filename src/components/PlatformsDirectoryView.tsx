@@ -28,18 +28,18 @@ export function PlatformsDirectoryView({
       : MONARCH_PRODUCTS.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="bg-[#060D1F]">
+    <div className="bg-[#FAF7F0]">
       {/* Velmoraine-inspired Page Hero */}
-      <section className="border-b border-[#A9C7F2]/12 py-16 lg:py-24">
+      <section className="border-b border-[#14213D]/12 py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="max-w-3xl">
-            <p className="mb-3 text-[13px] font-medium text-[#D4AF37]">
+            <p className="mb-3 text-[13px] font-medium text-[#8A6A0F]">
               Portfolio Directory · Monarch Super Intelligent Holdings
             </p>
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-[#F4F7FC] sm:text-5xl lg:text-[60px] lg:leading-[1.06]">
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-[#14213D] sm:text-5xl lg:text-[60px] lg:leading-[1.06]">
               Vertical AI applications built for everyday people.
             </h1>
-            <p className="mt-5 max-w-[64ch] text-base leading-relaxed text-[#C6D4EA] sm:text-lg">
+            <p className="mt-5 max-w-[64ch] text-base leading-relaxed text-[#3A4763] sm:text-lg">
               Browse every platform owned and operated under Monarch Super Intelligent
               Holdings. Open any card for a complete writeup or launch directly into the
               live web application.
@@ -48,7 +48,7 @@ export function PlatformsDirectoryView({
 
           {/* Interactive category filter controls */}
           <div
-            className="mt-10 flex flex-wrap items-center gap-1.5 rounded-xl border border-[#A9C7F2]/14 bg-[#0C1B3A] p-1.5 w-fit"
+            className="mt-10 flex flex-wrap items-center gap-1.5 rounded-xl border border-[#14213D]/14 bg-[#FFFFFF] p-1.5 w-fit"
             role="tablist"
             aria-label="Filter Monarch platforms by vertical"
           >
@@ -63,8 +63,8 @@ export function PlatformsDirectoryView({
                   onClick={() => onChangeCategory(category)}
                   className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     isSelected
-                      ? 'bg-[#D4AF37] text-[#060D1F] font-semibold'
-                      : 'text-[#B8C7E0] hover:text-[#F4F7FC]'
+                      ? 'bg-[#D4AF37] text-[#14213D] font-semibold'
+                      : 'text-[#45536E] hover:text-[#14213D]'
                   }`}
                 >
                   {category}
@@ -82,7 +82,7 @@ export function PlatformsDirectoryView({
             {filtered.map((product) => (
               <article
                 key={product.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#A9C7F2]/14 bg-[#0C1B3A] transition-transform duration-200 monarch-ease hover:-translate-y-1 hover:border-[#D4AF37]/45"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#14213D]/14 bg-[#FFFFFF] transition-transform duration-200 monarch-ease hover:-translate-y-1 hover:border-[#D4AF37]/45"
               >
                 <button
                   type="button"
@@ -94,7 +94,7 @@ export function PlatformsDirectoryView({
 
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>
-                    <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[#9BB0CF]">
+                    <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[#5B6880]">
                       <span className="font-mono tabular-nums">{product.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{product.category}</span>
@@ -105,24 +105,24 @@ export function PlatformsDirectoryView({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product.id)}
-                      className="block text-left font-display text-2xl font-semibold tracking-tight text-[#F4F7FC] transition-colors group-hover:text-[#E5C158] sm:text-[28px]"
+                      className="block text-left font-display text-2xl font-semibold tracking-tight text-[#14213D] transition-colors group-hover:text-[#6F540A] sm:text-[28px]"
                     >
                       {product.name}
                     </button>
-                    <p className="mt-1 text-sm font-medium text-[#A9C7F2]">
+                    <p className="mt-1 text-sm font-medium text-[#4A5A7A]">
                       {product.role}
                     </p>
 
-                    <p className="mt-4 text-sm leading-relaxed text-[#C6D4EA] sm:text-base">
+                    <p className="mt-4 text-sm leading-relaxed text-[#3A4763] sm:text-base">
                       {product.shortSummary}
                     </p>
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#A9C7F2]/12 pt-5">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#14213D]/12 pt-5">
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product.id)}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[#F4F7FC] whitespace-nowrap transition-colors hover:text-[#D4AF37]"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[#14213D] whitespace-nowrap transition-colors hover:text-[#8A6A0F]"
                     >
                       <span>Read Full Writeup</span>
                       <ArrowRight className="h-4 w-4" />
@@ -132,7 +132,7 @@ export function PlatformsDirectoryView({
                       href={product.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-4 py-2 text-xs font-semibold text-[#060D1F] whitespace-nowrap transition-colors hover:bg-[#E5C158]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-4 py-2 text-xs font-semibold text-[#14213D] whitespace-nowrap transition-colors hover:bg-[#E5C158]"
                     >
                       <span>Visit {product.name}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -144,16 +144,16 @@ export function PlatformsDirectoryView({
           </div>
 
           {/* Velmoraine CTA Banner */}
-          <div className="mt-20 rounded-2xl border border-[#D4AF37]/28 bg-[#0C1B3A] p-8 sm:p-12">
+          <div className="mt-20 rounded-2xl border border-[#D4AF37]/28 bg-[#FFFFFF] p-8 sm:p-12">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="mb-2 text-[13px] font-medium text-[#D4AF37]">
+                <p className="mb-2 text-[13px] font-medium text-[#8A6A0F]">
                   Diamitani Industries, Inc.
                 </p>
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F4F7FC] sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#14213D] sm:text-3xl">
                   Interested in partnering with a Monarch platform?
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#B8C7E0] sm:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#45536E] sm:text-base">
                   Connect with Monarch Super Intelligent Holdings for community deployments,
                   press inquiries, or LetsVibeAI team training.
                 </p>
@@ -163,7 +163,7 @@ export function PlatformsDirectoryView({
                   href={COMPANY_INFO.calendlyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#060D1F] whitespace-nowrap transition-colors hover:bg-[#E5C158]"
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#14213D] whitespace-nowrap transition-colors hover:bg-[#E5C158]"
                 >
                   <span>Get in Touch</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -171,7 +171,7 @@ export function PlatformsDirectoryView({
                 <button
                   type="button"
                   onClick={onNavigateContact}
-                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg border border-[#A9C7F2]/24 px-5 py-3 text-sm font-medium text-[#F4F7FC] whitespace-nowrap transition-colors hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg border border-[#14213D]/24 px-5 py-3 text-sm font-medium text-[#14213D] whitespace-nowrap transition-colors hover:border-[#D4AF37]/50 hover:text-[#6F540A]"
                 >
                   <span>Email Us</span>
                 </button>

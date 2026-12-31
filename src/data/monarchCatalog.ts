@@ -9,12 +9,12 @@ export type ProductCategory =
 
 export const PORTFOLIO_CATEGORIES: ProductCategory[] = [
   'All',
-  'Law & Civic',
-  'Health & Fitness',
-  'Finance & Credit',
   'Creators & Artists',
-  'Business & GTM',
+  'Health & Fitness',
   'AI Education',
+  'Business & GTM',
+  'Finance & Credit',
+  'Law & Civic',
 ];
 
 export interface ProductCapability {
@@ -49,6 +49,7 @@ export interface MonarchProduct {
 }
 
 export const BRAND_ASSETS = {
+  artispreneurImage: '/src/assets/images/platform_artispreneur_stage.jpg',
   logoMark: '/assets/aistudio/logo-mark-light_4b5f19e6.png',
   logoLockup: '/assets/aistudio/logo-lockup-light_3943e7e8.png',
   heroImage: '/src/assets/images/hero_people_business_1797850022165.jpg',
@@ -80,73 +81,55 @@ export const COMPANY_INFO = {
   heroHeadline: 'AI for the People.',
   heroSubheadline: 'Rule the kingdom within using super intelligence.',
   heroBody:
-    'Monarch Super Intelligent Holdings owns and operates vertical AI platforms that help everyday consumers, independent creators, and business teams across law, finance, health, arts, and go-to-market. Each of our platforms caters to a specific need and is designed to help you master and navigate your own personal kingdom.',
+    'Monarch Super Intelligent Holdings owns and operates vertical AI platforms that help everyday consumers, independent creators, and business teams across music and the arts, health, go-to-market, finance, and law. Each of our platforms caters to a specific need and is designed to help you master and navigate your own personal kingdom.',
   primaryMantra: 'Super Intelligence to Rule Your Kingdom',
   secondaryMantra: 'Be the King of Your Super Intelligence',
   calendlyUrl: 'https://calendly.com/diamitani',
   contactEmail: 'patrick.diamitani@gmail.com',
   overview:
-    'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc. We own and operate a portfolio of vertical AI applications and directories spanning law, healthcare, government, civic life, fitness, finance, independent artists, wearable art, business go-to-market, and AI education.',
+    'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc. We own and operate a portfolio of vertical AI applications and directories spanning independent artists, wearable art, healthcare, AI education, business go-to-market, fitness, finance, government, civic life and law.',
   advocacy:
     'We advocate for people-first use of AI and technology to better and empower the human race as well as our super intelligent counterparts.',
 };
 
 export const MONARCH_PRODUCTS: MonarchProduct[] = [
   {
-    id: 'lex',
+    id: 'artispreneur',
     index: '01',
-    name: 'Lex',
-    role: 'Pro Se Legal Agent',
-    category: 'Law & Civic',
-    platformType: 'Vertical AI Agent',
-    statusLabel: 'Live Platform',
-    externalUrl: 'https://lex.longlivemonarch.com',
-    displayDomain: 'lex.longlivemonarch.com',
-    headline: 'Structured legal clarity for people representing themselves.',
+    name: 'Artispreneur',
+    role: 'AI Manager for Independent Artists',
+    category: 'Creators & Artists',
+    platformType: 'Label Workspace',
+    statusLabel: 'Featured Company',
+    externalUrl: 'https://www.artispreneur.com',
+    displayDomain: 'artispreneur.com',
+    headline: 'Artispreneur empowers artists to become entrepreneurs.',
     shortSummary:
-      'A pro se legal agent built to help everyday individuals organize case facts, navigate procedural steps, and prepare structured legal documentation with confidence.',
+      'An AI agent manager and label workspace for running your music business: E.I.N. and P.R.O. setup, contracts, press kits and an industry directory.',
     editorialWriteup: [
-      'Millions of people enter civil, housing, family, and small-claims courts each year without legal counsel—often navigating unfamiliar procedural terminology, strict deadlines, and intimidating filing rules alone. Lex was created to bring accessible, structured intelligence directly to self-represented (pro se) litigants.',
-      'Operating at lex.longlivemonarch.com, Lex acts as an organized case companion: helping users break down complex legal situations into chronological timelines, clarify filing stages, review document checklists, and structure factual narratives clearly before stepping into a courthouse or consulting legal aid.',
-      'Lex embodies Monarch’s “AI for the people” principle where stakes are highest—removing unnecessary friction and informational asymmetry so everyday citizens can stand informed and prepared.',
+      'Artispreneur empowers artists to become entrepreneurs. It gives independent artists an AI agent manager and a label workspace to manage their music business.',
+      'Catalogue, splits, contracts, releases, the industry directory, the Academy and Artie, the AI manager, sit in one place.',
+      'Art means business. It is free to start, with no card needed.',
     ],
     capabilities: [
-      {
-        title: 'Pro Se Case Organization',
-        detail:
-          'Helps structure evidence lists, chronological event logs, and key party details into a clear case overview.',
-      },
-      {
-        title: 'Procedural Walkthroughs',
-        detail:
-          'Translates dense court terms, motion stages, and filing expectations into plain, actionable human language.',
-      },
-      {
-        title: 'Drafting & Preparation Aid',
-        detail:
-          'Assists self-represented individuals in outlining clear, factual written statements and correspondence.',
-      },
-      {
-        title: 'Accessible Web Interface',
-        detail:
-          'Available directly through the browser with no law-firm retainers or enterprise legal software barriers.',
-      },
+      { title: 'Ask Artie', detail: 'An AI manager that drafts the work while you approve it.' },
+      { title: 'Business Setup', detail: 'Guidance for your E.I.N. and P.R.O. registration.' },
+      { title: 'Contracts & Splits', detail: 'Keep splits and agreements with your catalogue.' },
+      { title: 'Press Kit, Directory & Academy', detail: 'Build your artist page, find industry contacts and learn the business.' },
     ],
     everydayScenarios: [
-      'Preparing factual documentation and a clean timeline ahead of a small-claims or landlord-tenant hearing.',
-      'Understanding unfamiliar legal terms in a court notice before deciding on your next steps.',
-      'Organizing correspondence, receipts, and procedural deadlines in one structured workspace.',
+      'Setting up the business behind your music before a release.',
+      'Preparing contracts and splits with collaborators.',
+      'Putting your music, booking details and press kit in one link.',
     ],
     specs: [
-      { label: 'Vertical', value: 'Law & Pro Se Support' },
-      { label: 'Live URL', value: 'lex.longlivemonarch.com' },
-      { label: 'Platform Type', value: 'Pro Se Legal Agent' },
-      { label: 'Best For', value: 'Self-represented everyday litigants' },
+      { label: 'Vertical', value: 'Music Business' },
+      { label: 'Live URL', value: 'artispreneur.com' },
+      { label: 'Platform Type', value: 'Label Workspace' },
+      { label: 'Best For', value: 'Independent artists' },
     ],
-    notice:
-      'Lex provides legal information and pro se case organization tools; it does not constitute formal legal advice or attorney representation.',
-    imageUrl: BRAND_ASSETS.legalusImage,
-    imageAlt: 'Refined modern law library illuminated by a warm brass desk lamp at dusk',
+    imageUrl: BRAND_ASSETS.artispreneurImage,
+    imageAlt: 'Singer, bassist and guitarist in silhouette on a gold-lit stage beside a turntable and mixing desk',
   },
   {
     id: 'healthie',
@@ -203,334 +186,170 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     imageAlt: 'Inviting modern glass and stone community healthcare clinic pavilion illuminated at twilight',
   },
   {
-    id: 'govserve',
+    id: 'stage-path',
     index: '03',
-    name: 'GovServe',
-    role: 'Gov Agency Directory',
-    category: 'Law & Civic',
-    platformType: 'Public Directory',
+    name: 'Stage Path',
+    role: 'National Stage & Open Mic Directory',
+    category: 'Creators & Artists',
+    platformType: 'Performer Directory',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://gov.longlivemonarch.com',
-    displayDomain: 'gov.longlivemonarch.com',
-    headline: 'Direct pathways to city, county, state, and federal agencies.',
+    externalUrl: 'https://stagepath.live',
+    displayDomain: 'stagepath.live',
+    headline: 'Every stage. One directory. Built to get working performers booked.',
     shortSummary:
-      'A unified government agency directory helping everyday citizens locate municipal services, public offices, benefits portals, and essential civic departments without guesswork.',
+      'Powered by Artispreneur, Stage Path indexes 6,669 live US venues and 3,319 weekly open mics across 1,345 cities in all 50 states and D.C., with personal stage roadmaps and direct Gmail & Outlook pitching.',
     editorialWriteup: [
-      'Interacting with public institutions often means bouncing across dozens of disconnected municipal, county, state, and federal sites just to figure out which department handles a permit, utility issue, housing resource, or vital record. GovServe cuts through that administrative maze.',
-      'Hosted at gov.longlivemonarch.com, GovServe organizes government agencies and city services into a clean, searchable directory designed around real citizen needs rather than internal bureaucratic org charts.',
-      'By pairing clear agency listings with Monarch’s broader civic stack alongside Civic Pie, GovServe helps residents move quickly from knowing they need a public service to reaching the exact office responsible for delivering it.',
+      'Getting on stage as an independent musician, comedian, or live performer usually means combing through outdated Facebook events, dead venue links, and scattered spreadsheets city by city. Stage Path by Artispreneur replaces that guesswork with one national directory built specifically for working performers.',
+      'At stagepath.live, artists can explore 6,669 live US venues and 3,319 weekly open mics spanning 1,345 cities across all 50 states and Washington, D.C. By choosing their state, craft, and stage goal, performers generate a Personal Stage Roadmap that maps local open mics, target rooms, and structured booking steps.',
+      'Performers can also build an artist membership profile, save target rooms, download the complete US venue list for $19.99, or send direct booking pitches straight from their own Gmail or Outlook inbox—keeping full ownership of every relationship.',
     ],
     capabilities: [
       {
-        title: 'Unified Agency Lookup',
+        title: '6,669 US Live Venues & 3,319 Open Mics',
         detail:
-          'Locates municipal, county, state, and federal offices in one coherent directory rather than scattered portals.',
+          'Searchable national database covering 1,345 cities across all 50 US states and Washington, D.C.',
       },
       {
-        title: 'Need-First Service Discovery',
+        title: 'Personal Stage Roadmap',
         detail:
-          'Maps everyday tasks—permits, benefits, housing, licensing, and local assistance—to the right public department.',
+          'Select your state, craft, and stage goal to generate a tailored map of local open mics and bookable rooms.',
       },
       {
-        title: 'Bureaucracy De-Cluttering',
+        title: 'Direct Inbox Booking Pitches',
         detail:
-          'Presents clear institutional contact paths and scope summaries in straightforward language.',
+          'Reach venues directly from your own Gmail or Outlook inbox while saving and tracking target rooms in one workspace.',
       },
       {
-        title: 'Paired Civic Ecosystem',
+        title: 'Artist Profiles & Full List Download',
         detail:
-          'Complements Civic Pie by connecting residents not only to elected leaders, but also to the operational agencies that run daily services.',
+          'Create an artist membership profile or download the complete US venue directory ($19.99) for tour routing.',
       },
     ],
     everydayScenarios: [
-      'Tracking down the exact city department responsible for a business license, housing resource, or neighborhood service request.',
-      'Finding verified public agency contact portals without falling into paid third-party middleman websites.',
-      'Navigating unfamiliar county or state benefit programs after moving to a new city.',
+      'Routing an independent regional tour by filtering live venues across Austin, Nashville, New York, Los Angeles, or any of the 50 states.',
+      'Finding verified weekly open mics in a new city to test fresh material and build local stage presence.',
+      'Pitching club talent buyers directly from Gmail or Outlook without paying booking-agency commissions.',
     ],
     specs: [
-      { label: 'Vertical', value: 'Public & Municipal Services' },
-      { label: 'Live URL', value: 'gov.longlivemonarch.com' },
-      { label: 'Platform Type', value: 'Gov Agency Directory' },
-      { label: 'Best For', value: 'Residents locating public offices' },
+      { label: 'Vertical', value: 'Live Performance & Touring' },
+      { label: 'Live URL', value: 'stagepath.live' },
+      { label: 'Coverage', value: '6,669 Venues · 3,319 Open Mics' },
+      { label: 'Reach', value: '1,345 Cities · 50 States & DC' },
     ],
-    imageUrl: BRAND_ASSETS.govserveImage,
-    imageAlt: 'Monumental limestone and deep navy steel civic colonnade at dusk',
+    imageUrl: BRAND_ASSETS.stagePathImage,
+    imageAlt: 'Intimate live music club stage illuminated by a warm golden spotlight beam onto a classic microphone stand',
   },
   {
-    id: 'civic-pie',
+    id: 'artistepks',
     index: '04',
-    name: 'Civic Pie',
-    role: 'Elected Official Directory',
-    category: 'Law & Civic',
-    platformType: 'Hyperlocal Civic Platform',
+    name: 'ArtistEPKs',
+    role: 'AI Electronic Press Kit Builder',
+    category: 'Creators & Artists',
+    platformType: 'Vertical AI Agent',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://www.civicpie.com',
-    displayDomain: 'www.civicpie.com',
-    headline: 'Your city. Your government. In one nonpartisan place.',
+    externalUrl: 'https://artistepks.com',
+    displayDomain: 'artistepks.com',
+    headline: 'Your music deserves a better introduction—built in minutes through conversation.',
     shortSummary:
-      'A free, nonpartisan hyperlocal civic engagement platform powered purely by public data—enter an address or ZIP to see your ward, elected officials, meetings, elections, and local services.',
+      'Powered by Artispreneur, ArtistEPKs guides independent musicians through a free AI chat to turn their story, music, and milestones into a hosted Electronic Press Kit for bookers, labels, festivals, and press.',
     editorialWriteup: [
-      'Most political coverage obsesses over national headlines while the decisions that directly shape daily life—property taxes, schools, zoning, transit, and local safety—happen at city hall and county boards. Civic Pie puts hyperlocal democracy back within reach of every resident.',
-      'At www.civicpie.com, anyone can enter a street address or ZIP code with no account required to unlock a complete overview of their local district or ward: city council members, mayor, state legislators, members of Congress, upcoming public meetings, voter registration deadlines, election dates, and local community services.',
-      'Civic Pie is strictly free to use, nonpartisan, and sourced entirely from public government data—built so everyday citizens can stay informed about who represents their neighborhood and participate meaningfully in local governance.',
+      'An Electronic Press Kit (EPK) is the industry-standard resume for independent artists—the single link sent to festival talent buyers, booking agents, record labels, brands, and journalists. Yet most working musicians either spend weeks wrestling with page builders or send scattered links that get overlooked.',
+      'At artistepks.com, ArtistEPKs by Artispreneur simplifies the entire process into a guided conversation. Artists start chatting with the EPK agent for free—with no account and no design skills required—bringing their bio details, tracks, and career milestones together naturally.',
+      'Once ready to publish, creators choose a simple one-time unlock ($19.99 for a clean One-Sheet or $29 for the Full EPK Package covering 5 EPK types) to generate a polished, hosted live link ready to share with bookers, media, and collaborators.',
     ],
     capabilities: [
       {
-        title: 'Address & ZIP District Lookup',
+        title: 'Conversational EPK Agent',
         detail:
-          'Instantly maps your exact ward, municipal council district, state legislature, and congressional representation.',
+          'Chat for free with no upfront account to organize your biography, music links, press quotes, and booking milestones.',
       },
       {
-        title: 'Meetings, Events & Elections',
+        title: '5 Industry-Ready EPK Types',
         detail:
-          'Tracks upcoming local government meetings, election calendars, and voter registration milestones in one feed.',
+          'Tailored formats built for venue bookers, festival talent buyers, record labels, brand partners, and music journalists.',
       },
       {
-        title: 'Public Data Only, Zero Bias',
+        title: 'Hosted Live Share Link',
         detail:
-          'Strictly nonpartisan with no political affiliation—every record is sourced directly from public government data.',
+          'Publishes a clean, mobile-ready digital portfolio page you can paste straight into booking pitches and submissions.',
       },
       {
-        title: 'Free & Open Access',
+        title: 'Simple One-Time Pricing',
         detail:
-          'Browse your local representatives and ward overview immediately without mandatory account creation or paywalls.',
+          'No recurring monthly website tax—unlock a One-Sheet for $19.99 or the Full EPK Package for $29 one-time.',
       },
     ],
     everydayScenarios: [
-      'Looking up your city council member, mayor, and state representatives before attending a local public hearing.',
-      'Checking upcoming municipal election dates, ballot timelines, and voter registration windows for your ward.',
-      'Staying current on neighborhood civic meetings and district updates without partisan social-media noise.',
+      'Turning raw career notes and streaming links into a booker-ready hosted EPK before pitching a festival lineup.',
+      'Sending one crisp, professional introduction link to club promoters, press outlets, and potential collaborators.',
+      'Launching a clean music press kit in minutes without hiring a web designer or paying ongoing monthly SaaS fees.',
     ],
     specs: [
-      { label: 'Vertical', value: 'Hyperlocal Civic Engagement' },
-      { label: 'Live URL', value: 'www.civicpie.com' },
-      { label: 'Data Policy', value: 'Nonpartisan · Public Data Only' },
-      { label: 'Access', value: 'Free · No Account Required' },
+      { label: 'Vertical', value: 'Artist Marketing & Press Kits' },
+      { label: 'Live URL', value: 'artistepks.com' },
+      { label: 'Platform Type', value: 'Conversational AI EPK Builder' },
+      { label: 'Pricing', value: '$19.99 One-Sheet · $29 Full EPK' },
     ],
-    imageUrl: BRAND_ASSETS.civicPieImage,
-    imageAlt: 'Illuminated modern city hall rotunda and neighborhood plaza at blue hour dusk',
+    imageUrl: BRAND_ASSETS.artistEpksImage,
+    imageAlt: 'Independent musician studio desk at blue hour with a brass condenser microphone, navy folio, vinyl record, and warm desk lamp',
   },
   {
-    id: 'train-lola',
+    id: 'submissionly',
     index: '05',
-    name: 'Train Lola',
-    role: 'Personal Fitness Agent',
-    category: 'Health & Fitness',
-    platformType: 'Vertical AI Agent',
+    name: 'Submissionly',
+    role: 'Curated Music Submission Directory',
+    category: 'Creators & Artists',
+    platformType: 'Curated Industry Directory',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://trainlola.com',
-    displayDomain: 'trainlola.com',
-    headline: 'Personalized AI workout planning built around real accountability.',
+    externalUrl: 'https://www.submissionly.com',
+    displayDomain: 'submissionly.com',
+    headline: 'Find the right radio, playlist, blog, venue, or label for your next release.',
     shortSummary:
-      'An AI-powered personal fitness platform delivering custom weekly workout plans, structured progress tracking, and calendar-synced social training with friends or partners.',
+      'Powered by Artispreneur, Submissionly is an independent music submission directory indexing 24,751 curated outlets—spanning 11,257 radio stations, 6,930 venues, 2,864 blogs, and 1,878 playlists—with route checks and a submission tracker.',
     editorialWriteup: [
-      'Consistency is the hardest part of personal fitness—not because people lack ambition, but because generic workout templates rarely fit real schedules, recovery needs, or daily life. Train Lola brings adaptive personal coaching into an intuitive, human-centered fitness agent.',
-      'Available at trainlola.com, Lola builds customized weekly workout plans tailored to your goals and tracks measurable progress session by session, removing the friction of figuring out what to train each day.',
-      'Beyond individualized programming, Train Lola emphasizes real-world accountability: users can connect, sync calendars, and coordinate workouts alongside friends or training partners so fitness becomes a sustainable lifestyle habit rather than a solo chore.',
+      'Releasing independent music is only half the work; getting tracks heard by the right curators, DJs, writers, and talent buyers often means navigating pay-to-play middlemen or dead submission forms. Submissionly by Artispreneur gives independent artists and their teams direct, curated access to outlets that actually take submissions.',
+      'At submissionly.com, artists can browse 24,751 outlet listings alongside 18,271 public artist profiles across every major release channel—including 11,257 radio stations, 6,930 venues, 2,864 music blogs, and 1,878 playlists, plus podcasts, newspapers, and record labels across the USA, UK, Los Angeles, NYC, London, Chicago, and global markets.',
+      'To save artists hours of wasted outreach, Submissionly pairs channel, genre, and location filters with Link Status route checks (showing when an outlet URL was last verified live) and a built-in Submission Tracker so every release campaign stays organized from first pitch to placement.',
     ],
     capabilities: [
       {
-        title: 'Custom Weekly Workout Plans',
+        title: '24,751 Curated Music Outlets',
         detail:
-          'Generates structured, personalized weekly training routines matched to your fitness goals and availability.',
+          'Indexes 11,257 radio stations, 6,930 venues, 2,864 music blogs, 1,878 playlists, podcasts, labels, and press in one directory.',
       },
       {
-        title: 'Progress & Session Tracking',
+        title: 'Channel, Genre & Location Filters',
         detail:
-          'Logs completed workouts and tracks consistency over time so you see tangible momentum week after week.',
+          'Zero in on targeted US, UK, and international markets—including LA, NYC, London, and Chicago—by exact format and genre.',
       },
       {
-        title: 'Partner Calendar Sync',
+        title: 'Live Link Status Route Checks',
         detail:
-          'Connect and synchronize schedules with friends or accountability partners to train together reliably.',
+          'Displays last-checked link status on listings so artists verify active submission routes before spending time pitching.',
       },
       {
-        title: 'Adaptive AI Coaching',
+        title: 'Submission Tracker & Artist Profiles',
         detail:
-          'Evolves with your routine so missed days or shifting goals turn into smart adjustments instead of burnout.',
+          'Manage active release outreach with a built-in tracker alongside a network of 18,271 public artist profiles.',
       },
     ],
     everydayScenarios: [
-      'Building a realistic weekly strength or conditioning routine that fits around a demanding work schedule.',
-      'Syncing workout sessions with a friend or partner to stay accountable through busy months.',
-      'Tracking training progression without juggling spreadsheets or expensive boutique coaching fees.',
+      'Building a targeted radio, blog, and playlist outreach list ahead of a single or album release across the US and UK.',
+      'Checking live outlet link status before crafting tailored press pitches to avoid dead submission forms.',
+      'Tracking sent pitches and curator responses in one organized release campaign dashboard.',
     ],
     specs: [
-      { label: 'Vertical', value: 'Personal Fitness & Vitality' },
-      { label: 'Live URL', value: 'trainlola.com' },
-      { label: 'Platform Type', value: 'Personal Fitness Agent' },
-      { label: 'Highlight', value: 'Custom Weekly Plans & Partner Sync' },
+      { label: 'Vertical', value: 'Music PR, Radio & Playlist Outreach' },
+      { label: 'Live URL', value: 'submissionly.com' },
+      { label: 'Directory Scale', value: '24,751 Outlets · 18,271 Profiles' },
+      { label: 'Key Tools', value: 'Route Link Checks & Submission Tracker' },
     ],
-    imageUrl: BRAND_ASSETS.trainLolaImage,
-    imageAlt: 'Minimalist dark slate boutique fitness studio lit by warm golden afternoon sunlight',
-  },
-  {
-    id: 'credit-fixer',
-    index: '06',
-    name: 'Credit Fixer',
-    role: 'Credit Repair Agent',
-    category: 'Finance & Credit',
-    platformType: 'Vertical AI Agent',
-    statusLabel: 'Live Platform',
-    externalUrl: 'https://credit.longlivemonarch.com',
-    displayDomain: 'credit.longlivemonarch.com',
-    headline: 'Take back control of your credit report and financial standing.',
-    shortSummary:
-      'An agentic credit repair platform built to help everyday people audit credit reports, identify disputable inaccuracies, structure dispute workflows, and plan credit-rebuilding steps.',
-    editorialWriteup: [
-      'A person’s credit profile shapes the cost of housing, transportation, insurance, and business capital—yet credit reporting rules are notoriously opaque, and traditional credit-repair agencies often charge steep monthly retainers for tasks consumers have every legal right to manage themselves.',
-      'Credit Fixer, hosted at credit.longlivemonarch.com, puts an intelligent credit repair agent directly in the consumer’s corner. It helps break down credit report line items, flag potentially inaccurate or outdated entries, organize formal dispute documentation, and map disciplined utilization and payment strategies.',
-      'True to Monarch’s mission of personal sovereignty, Credit Fixer equips everyday people with clarity and structured execution so they can repair past setbacks and build durable financial footing.',
-    ],
-    capabilities: [
-      {
-        title: 'Credit Report Breakdown',
-        detail:
-          'Clarifies bureaus, tradelines, utilization ratios, and negative marks in plain, transparent terms.',
-      },
-      {
-        title: 'Dispute Organization',
-        detail:
-          'Helps structure factual dispute letters and keep track of correspondence timelines across bureaus.',
-      },
-      {
-        title: 'Score-Building Roadmaps',
-        detail:
-          'Maps practical credit-building habits, utilization targets, and milestone checklists tailored to your goals.',
-      },
-      {
-        title: 'Consumer-First Sovereignty',
-        detail:
-          'Replaces opaque retainer-driven middlemen with direct, transparent consumer intelligence.',
-      },
-    ],
-    everydayScenarios: [
-      'Auditing your credit reports for reporting errors or outdated collections before applying for an apartment or auto loan.',
-      'Organizing structured bureau dispute documentation and tracking follow-up windows accurately.',
-      'Creating a step-by-step utilization and payment plan to strengthen your credit score over the next 6 to 12 months.',
-    ],
-    specs: [
-      { label: 'Vertical', value: 'Personal Credit & Finance' },
-      { label: 'Live URL', value: 'credit.longlivemonarch.com' },
-      { label: 'Platform Type', value: 'Credit Repair Agent' },
-      { label: 'Best For', value: 'Consumers auditing & rebuilding credit' },
-    ],
-    imageUrl: BRAND_ASSETS.creditFixerImage,
-    imageAlt: 'Navy leather ledger and brushed brass desk organizer on dark architectural slate',
-  },
-  {
-    id: 'sentinel',
-    index: '07',
-    name: 'Sentinel',
-    role: 'Personal Trading Agent',
-    category: 'Finance & Credit',
-    platformType: 'AI Market Research',
-    statusLabel: 'Live Platform',
-    externalUrl: 'https://sentinel.longlivemonarch.com',
-    displayDomain: 'sentinel.longlivemonarch.com',
-    headline: 'AI market research grounded in cited sources, built for individual investors.',
-    shortSummary:
-      'Sentinel Trading delivers cited-source AI market research and analytical synthesis so everyday investors can study markets with institutional clarity and verifiable evidence.',
-    editorialWriteup: [
-      'Retail investors are routinely flooded with social-media rumors, sensational headlines, and opaque commentary while institutional desks rely on disciplined, source-backed research pipelines. Sentinel Trading closes that research gap for everyday individuals.',
-      'Hosted at sentinel.longlivemonarch.com, Sentinel is an AI market research agent engineered around transparency and verifiability—pairing rapid synthesis of market fundamentals, filings, and macroeconomic context with explicit source citations so you can inspect the evidence behind every claim.',
-      'Sentinel is explicitly designed as an educational market research tool rather than a black-box tip sheet—empowering self-directed individuals to think critically, verify sources, and rule their own personal finance and investing education.',
-    ],
-    capabilities: [
-      {
-        title: 'Cited-Source Market Research',
-        detail:
-          'Grounds market analysis in traceable citations so users can verify primary sources directly.',
-      },
-      {
-        title: 'Structured Thesis Exploration',
-        detail:
-          'Synthesizes company fundamentals, catalysts, and risk factors into calm, scannable briefs.',
-      },
-      {
-        title: 'Noise-Free Educational Focus',
-        detail:
-          'Strips away hype-driven social chatter in favor of disciplined, repeatable research habits.',
-      },
-      {
-        title: 'Self-Directed Clarity',
-        detail:
-          'Built for everyday people who want institutional-grade research workflows without giving up agency.',
-      },
-    ],
-    everydayScenarios: [
-      'Researching a public company’s core business drivers and primary risks with verifiable source links.',
-      'Comparing sector trends and earnings context calmly before making independent financial study decisions.',
-      'Building a repeatable, evidence-based personal investing research routine.',
-    ],
-    specs: [
-      { label: 'Vertical', value: 'Market Research & Investing' },
-      { label: 'Live URL', value: 'sentinel.longlivemonarch.com' },
-      { label: 'Platform Type', value: 'Personal Trading & Research Agent' },
-      { label: 'Core Standard', value: 'Cited-Source Educational Research' },
-    ],
-    notice:
-      'Sentinel Trading is an educational AI market research tool with cited sources; it does not provide personalized investment, tax, or financial advice.',
-    imageUrl: BRAND_ASSETS.sentinelImage,
-    imageAlt: 'Dark sapphire glass prisms set into brushed gold structural plates',
-  },
-  {
-    id: 'letsvibeai',
-    index: '08',
-    name: 'LetsVibeAI',
-    role: 'AI Training Platform',
-    category: 'AI Education',
-    platformType: 'AI Skills Institution',
-    statusLabel: 'Live Platform',
-    externalUrl: 'https://www.letsvibeai.com',
-    displayDomain: 'www.letsvibeai.com',
-    headline: 'From idea to shipped product—free hands-on AI agent training for everyone.',
-    shortSummary:
-      'An AI Skills Institution teaching non-coders, founders, and creators how modern software fits together, how to direct AI coding agents step by step, and how to ship real apps.',
-    editorialWriteup: [
-      'True “AI for the people” means everyday individuals shouldn’t just consume AI software—they should know how to direct it and build their own tools. LetsVibeAI is Monarch’s AI Skills Institution dedicated to turning curiosity into real, shipped software.',
-      'At www.letsvibeai.com, complete beginners with zero prior coding experience can start free through a 10-module hands-on curriculum covering how modern software works and how to direct leading AI coding agents—including Claude Code, Cursor, Lovable, Bolt, v0, and Windsurf—from initial prompt to live hosted product.',
-      'Alongside its free video lessons, transcripts, prompt libraries, and curated directories of AI tools and open-source GitHub repositories, LetsVibeAI offers optional community Build Nights, structured cohorts, 1:1 coaching, and custom team workshops for builders who want live guidance.',
-    ],
-    capabilities: [
-      {
-        title: 'Free 10-Module Curriculum',
-        detail:
-          'Step-by-step video lessons, transcripts, planning templates, and project prompts designed for complete beginners.',
-      },
-      {
-        title: 'Multi-Agent Workflow Mastery',
-        detail:
-          'Practical training across Lovable, Bolt, v0, Cursor, Claude Code, Windsurf, and real deployment platforms.',
-      },
-      {
-        title: 'Curated AI & GitHub Directories',
-        detail:
-          'Organized resource libraries of practical AI utilities and open-source repositories for builders and operators.',
-      },
-      {
-        title: 'Build Nights & Coaching',
-        detail:
-          'Optional live community sessions, structured cohorts, 1:1 mentorship, and workforce workshops.',
-      },
-    ],
-    everydayScenarios: [
-      'Taking a personal business or community app idea from scratch to a live deployed URL without a computer science degree.',
-      'Learning how to direct AI coding agents reliably instead of getting stuck in trial-and-error prompting.',
-      'Upskilling a small team or non-technical operator group to automate daily workflows with modern AI tools.',
-    ],
-    specs: [
-      { label: 'Vertical', value: 'AI Literacy & Builder Training' },
-      { label: 'Live URL', value: 'www.letsvibeai.com' },
-      { label: 'Curriculum', value: '10 Free Hands-On Modules' },
-      { label: 'Format', value: 'Self-Paced + Build Nights & Coaching' },
-    ],
-    imageUrl: BRAND_ASSETS.letsVibeAiImage,
-    imageAlt: 'Modern software creator studio desk at blue hour illuminated by a warm brass task lamp',
+    imageUrl: BRAND_ASSETS.submissionlyImage,
+    imageAlt: 'Independent radio curator adjusting an analog broadcast console bathed in warm amber light inside a twilight navy studio',
   },
   {
     id: 'artsox',
-    index: '09',
+    index: '06',
     name: 'ArtSox',
     role: 'AI Custom ArtWear Studio',
     category: 'Creators & Artists',
@@ -585,116 +404,98 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     imageAlt: 'Vibrant painterly fine-art knitted crew socks displayed on obsidian-navy slate beside woven textile swatches and brass shears',
   },
   {
-    id: 'stage-path',
-    index: '10',
-    name: 'Stage Path',
-    role: 'National Stage & Open Mic Directory',
-    category: 'Creators & Artists',
-    platformType: 'Performer Directory',
+    id: 'letsvibeai',
+    index: '07',
+    name: 'LetsVibeAI',
+    role: 'AI Training Platform',
+    category: 'AI Education',
+    platformType: 'AI Skills Institution',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://stagepath.live',
-    displayDomain: 'stagepath.live',
-    headline: 'Every stage. One directory. Built to get working performers booked.',
+    externalUrl: 'https://www.letsvibeai.com',
+    displayDomain: 'www.letsvibeai.com',
+    headline: 'From idea to shipped product—free hands-on AI agent training for everyone.',
     shortSummary:
-      'Powered by Artispreneur, Stage Path indexes 6,669 live US venues and 3,319 weekly open mics across 1,345 cities in all 50 states and D.C., with personal stage roadmaps and direct Gmail & Outlook pitching.',
+      'An AI Skills Institution teaching non-coders, founders, and creators how modern software fits together, how to direct AI coding agents step by step, and how to ship real apps.',
     editorialWriteup: [
-      'Getting on stage as an independent musician, comedian, or live performer usually means combing through outdated Facebook events, dead venue links, and scattered spreadsheets city by city. Stage Path by Artispreneur replaces that guesswork with one national directory built specifically for working performers.',
-      'At stagepath.live, artists can explore 6,669 live US venues and 3,319 weekly open mics spanning 1,345 cities across all 50 states and Washington, D.C. By choosing their state, craft, and stage goal, performers generate a Personal Stage Roadmap that maps local open mics, target rooms, and structured booking steps.',
-      'Performers can also build an artist membership profile, save target rooms, download the complete US venue list for $19.99, or send direct booking pitches straight from their own Gmail or Outlook inbox—keeping full ownership of every relationship.',
+      'True “AI for the people” means everyday individuals shouldn’t just consume AI software—they should know how to direct it and build their own tools. LetsVibeAI is Monarch’s AI Skills Institution dedicated to turning curiosity into real, shipped software.',
+      'At www.letsvibeai.com, complete beginners with zero prior coding experience can start free through a 10-module hands-on curriculum covering how modern software works and how to direct leading AI coding agents—including Claude Code, Cursor, Lovable, Bolt, v0, and Windsurf—from initial prompt to live hosted product.',
+      'Alongside its free video lessons, transcripts, prompt libraries, and curated directories of AI tools and open-source GitHub repositories, LetsVibeAI offers optional community Build Nights, structured cohorts, 1:1 coaching, and custom team workshops for builders who want live guidance.',
     ],
     capabilities: [
       {
-        title: '6,669 US Live Venues & 3,319 Open Mics',
+        title: 'Free 10-Module Curriculum',
         detail:
-          'Searchable national database covering 1,345 cities across all 50 US states and Washington, D.C.',
+          'Step-by-step video lessons, transcripts, planning templates, and project prompts designed for complete beginners.',
       },
       {
-        title: 'Personal Stage Roadmap',
+        title: 'Multi-Agent Workflow Mastery',
         detail:
-          'Select your state, craft, and stage goal to generate a tailored map of local open mics and bookable rooms.',
+          'Practical training across Lovable, Bolt, v0, Cursor, Claude Code, Windsurf, and real deployment platforms.',
       },
       {
-        title: 'Direct Inbox Booking Pitches',
+        title: 'Curated AI & GitHub Directories',
         detail:
-          'Reach venues directly from your own Gmail or Outlook inbox while saving and tracking target rooms in one workspace.',
+          'Organized resource libraries of practical AI utilities and open-source repositories for builders and operators.',
       },
       {
-        title: 'Artist Profiles & Full List Download',
+        title: 'Build Nights & Coaching',
         detail:
-          'Create an artist membership profile or download the complete US venue directory ($19.99) for tour routing.',
+          'Optional live community sessions, structured cohorts, 1:1 mentorship, and workforce workshops.',
       },
     ],
     everydayScenarios: [
-      'Routing an independent regional tour by filtering live venues across Austin, Nashville, New York, Los Angeles, or any of the 50 states.',
-      'Finding verified weekly open mics in a new city to test fresh material and build local stage presence.',
-      'Pitching club talent buyers directly from Gmail or Outlook without paying booking-agency commissions.',
+      'Taking a personal business or community app idea from scratch to a live deployed URL without a computer science degree.',
+      'Learning how to direct AI coding agents reliably instead of getting stuck in trial-and-error prompting.',
+      'Upskilling a small team or non-technical operator group to automate daily workflows with modern AI tools.',
     ],
     specs: [
-      { label: 'Vertical', value: 'Live Performance & Touring' },
-      { label: 'Live URL', value: 'stagepath.live' },
-      { label: 'Coverage', value: '6,669 Venues · 3,319 Open Mics' },
-      { label: 'Reach', value: '1,345 Cities · 50 States & DC' },
+      { label: 'Vertical', value: 'AI Literacy & Builder Training' },
+      { label: 'Live URL', value: 'www.letsvibeai.com' },
+      { label: 'Curriculum', value: '10 Free Hands-On Modules' },
+      { label: 'Format', value: 'Self-Paced + Build Nights & Coaching' },
     ],
-    imageUrl: BRAND_ASSETS.stagePathImage,
-    imageAlt: 'Intimate live music club stage illuminated by a warm golden spotlight beam onto a classic microphone stand',
+    imageUrl: BRAND_ASSETS.letsVibeAiImage,
+    imageAlt: 'Modern software creator studio desk at blue hour illuminated by a warm brass task lamp',
   },
   {
-    id: 'artistepks',
-    index: '11',
-    name: 'ArtistEPKs',
-    role: 'AI Electronic Press Kit Builder',
-    category: 'Creators & Artists',
-    platformType: 'Vertical AI Agent',
+    id: 'skillco',
+    index: '08',
+    name: 'SkillCo',
+    role: 'Agent Skills Library',
+    category: 'AI Education',
+    platformType: 'AI Agent Skills Library',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://artistepks.com',
-    displayDomain: 'artistepks.com',
-    headline: 'Your music deserves a better introduction—built in minutes through conversation.',
+    externalUrl: 'https://skillco.work',
+    displayDomain: 'skillco.work',
+    headline: 'Ready-to-install skills for your AI agent.',
     shortSummary:
-      'Powered by Artispreneur, ArtistEPKs guides independent musicians through a free AI chat to turn their story, music, and milestones into a hosted Electronic Press Kit for bookers, labels, festivals, and press.',
+      'A library of ready-to-install skills for your AI agent. Find the skill that does the job, download it, and drop it into Claude, Codex, or any agent that reads a SKILL.md.',
     editorialWriteup: [
-      'An Electronic Press Kit (EPK) is the industry-standard resume for independent artists—the single link sent to festival talent buyers, booking agents, record labels, brands, and journalists. Yet most working musicians either spend weeks wrestling with page builders or send scattered links that get overlooked.',
-      'At artistepks.com, ArtistEPKs by Artispreneur simplifies the entire process into a guided conversation. Artists start chatting with the EPK agent for free—with no account and no design skills required—bringing their bio details, tracks, and career milestones together naturally.',
-      'Once ready to publish, creators choose a simple one-time unlock ($19.99 for a clean One-Sheet or $29 for the Full EPK Package covering 5 EPK types) to generate a polished, hosted live link ready to share with bookers, media, and collaborators.',
+      'An AI agent is only as good as what you teach it, and writing every skill from scratch takes time. SkillCo gives you a library of skills that are ready to install.',
+      'At skillco.work, say what you need, find the skill that does it, and download it.',
+      'Drop the skill into Claude, Codex, or any agent that reads a SKILL.md, then edit it to make it yours.',
     ],
     capabilities: [
-      {
-        title: 'Conversational EPK Agent',
-        detail:
-          'Chat for free with no upfront account to organize your biography, music links, press quotes, and booking milestones.',
-      },
-      {
-        title: '5 Industry-Ready EPK Types',
-        detail:
-          'Tailored formats built for venue bookers, festival talent buyers, record labels, brand partners, and music journalists.',
-      },
-      {
-        title: 'Hosted Live Share Link',
-        detail:
-          'Publishes a clean, mobile-ready digital portfolio page you can paste straight into booking pitches and submissions.',
-      },
-      {
-        title: 'Simple One-Time Pricing',
-        detail:
-          'No recurring monthly website tax—unlock a One-Sheet for $19.99 or the Full EPK Package for $29 one-time.',
-      },
+      { title: 'Skill Library', detail: 'Browse skills and find the one that fits the job.' },
+      { title: 'Download and Install', detail: 'Add a skill to Claude, Codex, or any agent that reads a SKILL.md.' },
+      { title: 'Yours to Edit', detail: 'Skills are plain files you can change to match how you work.' },
     ],
     everydayScenarios: [
-      'Turning raw career notes and streaming links into a booker-ready hosted EPK before pitching a festival lineup.',
-      'Sending one crisp, professional introduction link to club promoters, press outlets, and potential collaborators.',
-      'Launching a clean music press kit in minutes without hiring a web designer or paying ongoing monthly SaaS fees.',
+      'Giving your agent a new skill without writing it from scratch.',
+      'Adapting a downloaded skill to the way you or your team works.',
     ],
     specs: [
-      { label: 'Vertical', value: 'Artist Marketing & Press Kits' },
-      { label: 'Live URL', value: 'artistepks.com' },
-      { label: 'Platform Type', value: 'Conversational AI EPK Builder' },
-      { label: 'Pricing', value: '$19.99 One-Sheet · $29 Full EPK' },
+      { label: 'Vertical', value: 'AI Agent Skills' },
+      { label: 'Live URL', value: 'skillco.work' },
+      { label: 'Works With', value: 'Claude, Codex & SKILL.md Agents' },
+      { label: 'Format', value: 'Downloadable Skills' },
     ],
-    imageUrl: BRAND_ASSETS.artistEpksImage,
-    imageAlt: 'Independent musician studio desk at blue hour with a brass condenser microphone, navy folio, vinyl record, and warm desk lamp',
+    imageUrl: BRAND_ASSETS.skillCoImage,
+    imageAlt: 'A builder choosing a card from a wooden library catalog in a twilight navy-and-gold studio',
   },
   {
     id: 'enably',
-    index: '12',
+    index: '09',
     name: 'Enably',
     role: 'Business Go-To-Market AI',
     category: 'Business & GTM',
@@ -747,94 +548,332 @@ export const MONARCH_PRODUCTS: MonarchProduct[] = [
     imageAlt: 'Two business leaders reviewing a go-to-market strategy across a walnut conference table in a twilight navy-and-gold glass studio',
   },
   {
-    id: 'submissionly',
-    index: '13',
-    name: 'Submissionly',
-    role: 'Curated Music Submission Directory',
-    category: 'Creators & Artists',
-    platformType: 'Curated Industry Directory',
+    id: 'train-lola',
+    index: '10',
+    name: 'Train Lola',
+    role: 'Personal Fitness Agent',
+    category: 'Health & Fitness',
+    platformType: 'Vertical AI Agent',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://www.submissionly.com',
-    displayDomain: 'submissionly.com',
-    headline: 'Find the right radio, playlist, blog, venue, or label for your next release.',
+    externalUrl: 'https://trainlola.com',
+    displayDomain: 'trainlola.com',
+    headline: 'Personalized AI workout planning built around real accountability.',
     shortSummary:
-      'Powered by Artispreneur, Submissionly is an independent music submission directory indexing 24,751 curated outlets—spanning 11,257 radio stations, 6,930 venues, 2,864 blogs, and 1,878 playlists—with route checks and a submission tracker.',
+      'An AI-powered personal fitness platform delivering custom weekly workout plans, structured progress tracking, and calendar-synced social training with friends or partners.',
     editorialWriteup: [
-      'Releasing independent music is only half the work; getting tracks heard by the right curators, DJs, writers, and talent buyers often means navigating pay-to-play middlemen or dead submission forms. Submissionly by Artispreneur gives independent artists and their teams direct, curated access to outlets that actually take submissions.',
-      'At submissionly.com, artists can browse 24,751 outlet listings alongside 18,271 public artist profiles across every major release channel—including 11,257 radio stations, 6,930 venues, 2,864 music blogs, and 1,878 playlists, plus podcasts, newspapers, and record labels across the USA, UK, Los Angeles, NYC, London, Chicago, and global markets.',
-      'To save artists hours of wasted outreach, Submissionly pairs channel, genre, and location filters with Link Status route checks (showing when an outlet URL was last verified live) and a built-in Submission Tracker so every release campaign stays organized from first pitch to placement.',
+      'Consistency is the hardest part of personal fitness—not because people lack ambition, but because generic workout templates rarely fit real schedules, recovery needs, or daily life. Train Lola brings adaptive personal coaching into an intuitive, human-centered fitness agent.',
+      'Available at trainlola.com, Lola builds customized weekly workout plans tailored to your goals and tracks measurable progress session by session, removing the friction of figuring out what to train each day.',
+      'Beyond individualized programming, Train Lola emphasizes real-world accountability: users can connect, sync calendars, and coordinate workouts alongside friends or training partners so fitness becomes a sustainable lifestyle habit rather than a solo chore.',
     ],
     capabilities: [
       {
-        title: '24,751 Curated Music Outlets',
+        title: 'Custom Weekly Workout Plans',
         detail:
-          'Indexes 11,257 radio stations, 6,930 venues, 2,864 music blogs, 1,878 playlists, podcasts, labels, and press in one directory.',
+          'Generates structured, personalized weekly training routines matched to your fitness goals and availability.',
       },
       {
-        title: 'Channel, Genre & Location Filters',
+        title: 'Progress & Session Tracking',
         detail:
-          'Zero in on targeted US, UK, and international markets—including LA, NYC, London, and Chicago—by exact format and genre.',
+          'Logs completed workouts and tracks consistency over time so you see tangible momentum week after week.',
       },
       {
-        title: 'Live Link Status Route Checks',
+        title: 'Partner Calendar Sync',
         detail:
-          'Displays last-checked link status on listings so artists verify active submission routes before spending time pitching.',
+          'Connect and synchronize schedules with friends or accountability partners to train together reliably.',
       },
       {
-        title: 'Submission Tracker & Artist Profiles',
+        title: 'Adaptive AI Coaching',
         detail:
-          'Manage active release outreach with a built-in tracker alongside a network of 18,271 public artist profiles.',
+          'Evolves with your routine so missed days or shifting goals turn into smart adjustments instead of burnout.',
       },
     ],
     everydayScenarios: [
-      'Building a targeted radio, blog, and playlist outreach list ahead of a single or album release across the US and UK.',
-      'Checking live outlet link status before crafting tailored press pitches to avoid dead submission forms.',
-      'Tracking sent pitches and curator responses in one organized release campaign dashboard.',
+      'Building a realistic weekly strength or conditioning routine that fits around a demanding work schedule.',
+      'Syncing workout sessions with a friend or partner to stay accountable through busy months.',
+      'Tracking training progression without juggling spreadsheets or expensive boutique coaching fees.',
     ],
     specs: [
-      { label: 'Vertical', value: 'Music PR, Radio & Playlist Outreach' },
-      { label: 'Live URL', value: 'submissionly.com' },
-      { label: 'Directory Scale', value: '24,751 Outlets · 18,271 Profiles' },
-      { label: 'Key Tools', value: 'Route Link Checks & Submission Tracker' },
+      { label: 'Vertical', value: 'Personal Fitness & Vitality' },
+      { label: 'Live URL', value: 'trainlola.com' },
+      { label: 'Platform Type', value: 'Personal Fitness Agent' },
+      { label: 'Highlight', value: 'Custom Weekly Plans & Partner Sync' },
     ],
-    imageUrl: BRAND_ASSETS.submissionlyImage,
-    imageAlt: 'Independent radio curator adjusting an analog broadcast console bathed in warm amber light inside a twilight navy studio',
+    imageUrl: BRAND_ASSETS.trainLolaImage,
+    imageAlt: 'Minimalist dark slate boutique fitness studio lit by warm golden afternoon sunlight',
   },
   {
-    id: 'skillco',
-    index: '14',
-    name: 'SkillCo',
-    role: 'Agent Skills Library',
-    category: 'AI Education',
-    platformType: 'AI Agent Skills Library',
+    id: 'credit-fixer',
+    index: '11',
+    name: 'Credit Fixer',
+    role: 'Credit Repair Agent',
+    category: 'Finance & Credit',
+    platformType: 'Vertical AI Agent',
     statusLabel: 'Live Platform',
-    externalUrl: 'https://skillco.work',
-    displayDomain: 'skillco.work',
-    headline: 'Ready-to-install skills for your AI agent.',
+    externalUrl: 'https://credit.longlivemonarch.com',
+    displayDomain: 'credit.longlivemonarch.com',
+    headline: 'Take back control of your credit report and financial standing.',
     shortSummary:
-      'A library of ready-to-install skills for your AI agent. Find the skill that does the job, download it, and drop it into Claude, Codex, or any agent that reads a SKILL.md.',
+      'An agentic credit repair platform built to help everyday people audit credit reports, identify disputable inaccuracies, structure dispute workflows, and plan credit-rebuilding steps.',
     editorialWriteup: [
-      'An AI agent is only as good as what you teach it, and writing every skill from scratch takes time. SkillCo gives you a library of skills that are ready to install.',
-      'At skillco.work, say what you need, find the skill that does it, and download it.',
-      'Drop the skill into Claude, Codex, or any agent that reads a SKILL.md, then edit it to make it yours.',
+      'A person’s credit profile shapes the cost of housing, transportation, insurance, and business capital—yet credit reporting rules are notoriously opaque, and traditional credit-repair agencies often charge steep monthly retainers for tasks consumers have every legal right to manage themselves.',
+      'Credit Fixer, hosted at credit.longlivemonarch.com, puts an intelligent credit repair agent directly in the consumer’s corner. It helps break down credit report line items, flag potentially inaccurate or outdated entries, organize formal dispute documentation, and map disciplined utilization and payment strategies.',
+      'True to Monarch’s mission of personal sovereignty, Credit Fixer equips everyday people with clarity and structured execution so they can repair past setbacks and build durable financial footing.',
     ],
     capabilities: [
-      { title: 'Skill Library', detail: 'Browse skills and find the one that fits the job.' },
-      { title: 'Download and Install', detail: 'Add a skill to Claude, Codex, or any agent that reads a SKILL.md.' },
-      { title: 'Yours to Edit', detail: 'Skills are plain files you can change to match how you work.' },
+      {
+        title: 'Credit Report Breakdown',
+        detail:
+          'Clarifies bureaus, tradelines, utilization ratios, and negative marks in plain, transparent terms.',
+      },
+      {
+        title: 'Dispute Organization',
+        detail:
+          'Helps structure factual dispute letters and keep track of correspondence timelines across bureaus.',
+      },
+      {
+        title: 'Score-Building Roadmaps',
+        detail:
+          'Maps practical credit-building habits, utilization targets, and milestone checklists tailored to your goals.',
+      },
+      {
+        title: 'Consumer-First Sovereignty',
+        detail:
+          'Replaces opaque retainer-driven middlemen with direct, transparent consumer intelligence.',
+      },
     ],
     everydayScenarios: [
-      'Giving your agent a new skill without writing it from scratch.',
-      'Adapting a downloaded skill to the way you or your team works.',
+      'Auditing your credit reports for reporting errors or outdated collections before applying for an apartment or auto loan.',
+      'Organizing structured bureau dispute documentation and tracking follow-up windows accurately.',
+      'Creating a step-by-step utilization and payment plan to strengthen your credit score over the next 6 to 12 months.',
     ],
     specs: [
-      { label: 'Vertical', value: 'AI Agent Skills' },
-      { label: 'Live URL', value: 'skillco.work' },
-      { label: 'Works With', value: 'Claude, Codex & SKILL.md Agents' },
-      { label: 'Format', value: 'Downloadable Skills' },
+      { label: 'Vertical', value: 'Personal Credit & Finance' },
+      { label: 'Live URL', value: 'credit.longlivemonarch.com' },
+      { label: 'Platform Type', value: 'Credit Repair Agent' },
+      { label: 'Best For', value: 'Consumers auditing & rebuilding credit' },
     ],
-    imageUrl: BRAND_ASSETS.skillCoImage,
-    imageAlt: 'A builder choosing a card from a wooden library catalog in a twilight navy-and-gold studio',
+    imageUrl: BRAND_ASSETS.creditFixerImage,
+    imageAlt: 'Navy leather ledger and brushed brass desk organizer on dark architectural slate',
+  },
+  {
+    id: 'sentinel',
+    index: '12',
+    name: 'Sentinel',
+    role: 'Personal Trading Agent',
+    category: 'Finance & Credit',
+    platformType: 'AI Market Research',
+    statusLabel: 'Live Platform',
+    externalUrl: 'https://sentinel.longlivemonarch.com',
+    displayDomain: 'sentinel.longlivemonarch.com',
+    headline: 'AI market research grounded in cited sources, built for individual investors.',
+    shortSummary:
+      'Sentinel Trading delivers cited-source AI market research and analytical synthesis so everyday investors can study markets with institutional clarity and verifiable evidence.',
+    editorialWriteup: [
+      'Retail investors are routinely flooded with social-media rumors, sensational headlines, and opaque commentary while institutional desks rely on disciplined, source-backed research pipelines. Sentinel Trading closes that research gap for everyday individuals.',
+      'Hosted at sentinel.longlivemonarch.com, Sentinel is an AI market research agent engineered around transparency and verifiability—pairing rapid synthesis of market fundamentals, filings, and macroeconomic context with explicit source citations so you can inspect the evidence behind every claim.',
+      'Sentinel is explicitly designed as an educational market research tool rather than a black-box tip sheet—empowering self-directed individuals to think critically, verify sources, and rule their own personal finance and investing education.',
+    ],
+    capabilities: [
+      {
+        title: 'Cited-Source Market Research',
+        detail:
+          'Grounds market analysis in traceable citations so users can verify primary sources directly.',
+      },
+      {
+        title: 'Structured Thesis Exploration',
+        detail:
+          'Synthesizes company fundamentals, catalysts, and risk factors into calm, scannable briefs.',
+      },
+      {
+        title: 'Noise-Free Educational Focus',
+        detail:
+          'Strips away hype-driven social chatter in favor of disciplined, repeatable research habits.',
+      },
+      {
+        title: 'Self-Directed Clarity',
+        detail:
+          'Built for everyday people who want institutional-grade research workflows without giving up agency.',
+      },
+    ],
+    everydayScenarios: [
+      'Researching a public company’s core business drivers and primary risks with verifiable source links.',
+      'Comparing sector trends and earnings context calmly before making independent financial study decisions.',
+      'Building a repeatable, evidence-based personal investing research routine.',
+    ],
+    specs: [
+      { label: 'Vertical', value: 'Market Research & Investing' },
+      { label: 'Live URL', value: 'sentinel.longlivemonarch.com' },
+      { label: 'Platform Type', value: 'Personal Trading & Research Agent' },
+      { label: 'Core Standard', value: 'Cited-Source Educational Research' },
+    ],
+    notice:
+      'Sentinel Trading is an educational AI market research tool with cited sources; it does not provide personalized investment, tax, or financial advice.',
+    imageUrl: BRAND_ASSETS.sentinelImage,
+    imageAlt: 'Dark sapphire glass prisms set into brushed gold structural plates',
+  },
+  {
+    id: 'govserve',
+    index: '13',
+    name: 'GovServe',
+    role: 'Gov Agency Directory',
+    category: 'Law & Civic',
+    platformType: 'Public Directory',
+    statusLabel: 'Live Platform',
+    externalUrl: 'https://gov.longlivemonarch.com',
+    displayDomain: 'gov.longlivemonarch.com',
+    headline: 'Direct pathways to city, county, state, and federal agencies.',
+    shortSummary:
+      'A unified government agency directory helping everyday citizens locate municipal services, public offices, benefits portals, and essential civic departments without guesswork.',
+    editorialWriteup: [
+      'Interacting with public institutions often means bouncing across dozens of disconnected municipal, county, state, and federal sites just to figure out which department handles a permit, utility issue, housing resource, or vital record. GovServe cuts through that administrative maze.',
+      'Hosted at gov.longlivemonarch.com, GovServe organizes government agencies and city services into a clean, searchable directory designed around real citizen needs rather than internal bureaucratic org charts.',
+      'By pairing clear agency listings with Monarch’s broader civic stack alongside Civic Pie, GovServe helps residents move quickly from knowing they need a public service to reaching the exact office responsible for delivering it.',
+    ],
+    capabilities: [
+      {
+        title: 'Unified Agency Lookup',
+        detail:
+          'Locates municipal, county, state, and federal offices in one coherent directory rather than scattered portals.',
+      },
+      {
+        title: 'Need-First Service Discovery',
+        detail:
+          'Maps everyday tasks—permits, benefits, housing, licensing, and local assistance—to the right public department.',
+      },
+      {
+        title: 'Bureaucracy De-Cluttering',
+        detail:
+          'Presents clear institutional contact paths and scope summaries in straightforward language.',
+      },
+      {
+        title: 'Paired Civic Ecosystem',
+        detail:
+          'Complements Civic Pie by connecting residents not only to elected leaders, but also to the operational agencies that run daily services.',
+      },
+    ],
+    everydayScenarios: [
+      'Tracking down the exact city department responsible for a business license, housing resource, or neighborhood service request.',
+      'Finding verified public agency contact portals without falling into paid third-party middleman websites.',
+      'Navigating unfamiliar county or state benefit programs after moving to a new city.',
+    ],
+    specs: [
+      { label: 'Vertical', value: 'Public & Municipal Services' },
+      { label: 'Live URL', value: 'gov.longlivemonarch.com' },
+      { label: 'Platform Type', value: 'Gov Agency Directory' },
+      { label: 'Best For', value: 'Residents locating public offices' },
+    ],
+    imageUrl: BRAND_ASSETS.govserveImage,
+    imageAlt: 'Monumental limestone and deep navy steel civic colonnade at dusk',
+  },
+  {
+    id: 'civic-pie',
+    index: '14',
+    name: 'Civic Pie',
+    role: 'Elected Official Directory',
+    category: 'Law & Civic',
+    platformType: 'Hyperlocal Civic Platform',
+    statusLabel: 'Live Platform',
+    externalUrl: 'https://www.civicpie.com',
+    displayDomain: 'www.civicpie.com',
+    headline: 'Your city. Your government. In one nonpartisan place.',
+    shortSummary:
+      'A free, nonpartisan hyperlocal civic engagement platform powered purely by public data—enter an address or ZIP to see your ward, elected officials, meetings, elections, and local services.',
+    editorialWriteup: [
+      'Most political coverage obsesses over national headlines while the decisions that directly shape daily life—property taxes, schools, zoning, transit, and local safety—happen at city hall and county boards. Civic Pie puts hyperlocal democracy back within reach of every resident.',
+      'At www.civicpie.com, anyone can enter a street address or ZIP code with no account required to unlock a complete overview of their local district or ward: city council members, mayor, state legislators, members of Congress, upcoming public meetings, voter registration deadlines, election dates, and local community services.',
+      'Civic Pie is strictly free to use, nonpartisan, and sourced entirely from public government data—built so everyday citizens can stay informed about who represents their neighborhood and participate meaningfully in local governance.',
+    ],
+    capabilities: [
+      {
+        title: 'Address & ZIP District Lookup',
+        detail:
+          'Instantly maps your exact ward, municipal council district, state legislature, and congressional representation.',
+      },
+      {
+        title: 'Meetings, Events & Elections',
+        detail:
+          'Tracks upcoming local government meetings, election calendars, and voter registration milestones in one feed.',
+      },
+      {
+        title: 'Public Data Only, Zero Bias',
+        detail:
+          'Strictly nonpartisan with no political affiliation—every record is sourced directly from public government data.',
+      },
+      {
+        title: 'Free & Open Access',
+        detail:
+          'Browse your local representatives and ward overview immediately without mandatory account creation or paywalls.',
+      },
+    ],
+    everydayScenarios: [
+      'Looking up your city council member, mayor, and state representatives before attending a local public hearing.',
+      'Checking upcoming municipal election dates, ballot timelines, and voter registration windows for your ward.',
+      'Staying current on neighborhood civic meetings and district updates without partisan social-media noise.',
+    ],
+    specs: [
+      { label: 'Vertical', value: 'Hyperlocal Civic Engagement' },
+      { label: 'Live URL', value: 'www.civicpie.com' },
+      { label: 'Data Policy', value: 'Nonpartisan · Public Data Only' },
+      { label: 'Access', value: 'Free · No Account Required' },
+    ],
+    imageUrl: BRAND_ASSETS.civicPieImage,
+    imageAlt: 'Illuminated modern city hall rotunda and neighborhood plaza at blue hour dusk',
+  },
+  {
+    id: 'lex',
+    index: '15',
+    name: 'Lex',
+    role: 'Pro Se Legal Agent',
+    category: 'Law & Civic',
+    platformType: 'Vertical AI Agent',
+    statusLabel: 'Live Platform',
+    externalUrl: 'https://lex.longlivemonarch.com',
+    displayDomain: 'lex.longlivemonarch.com',
+    headline: 'Structured legal clarity for people representing themselves.',
+    shortSummary:
+      'A pro se legal agent built to help everyday individuals organize case facts, navigate procedural steps, and prepare structured legal documentation with confidence.',
+    editorialWriteup: [
+      'Millions of people enter civil, housing, family, and small-claims courts each year without legal counsel—often navigating unfamiliar procedural terminology, strict deadlines, and intimidating filing rules alone. Lex was created to bring accessible, structured intelligence directly to self-represented (pro se) litigants.',
+      'Operating at lex.longlivemonarch.com, Lex acts as an organized case companion: helping users break down complex legal situations into chronological timelines, clarify filing stages, review document checklists, and structure factual narratives clearly before stepping into a courthouse or consulting legal aid.',
+      'Lex embodies Monarch’s “AI for the people” principle where stakes are highest—removing unnecessary friction and informational asymmetry so everyday citizens can stand informed and prepared.',
+    ],
+    capabilities: [
+      {
+        title: 'Pro Se Case Organization',
+        detail:
+          'Helps structure evidence lists, chronological event logs, and key party details into a clear case overview.',
+      },
+      {
+        title: 'Procedural Walkthroughs',
+        detail:
+          'Translates dense court terms, motion stages, and filing expectations into plain, actionable human language.',
+      },
+      {
+        title: 'Drafting & Preparation Aid',
+        detail:
+          'Assists self-represented individuals in outlining clear, factual written statements and correspondence.',
+      },
+      {
+        title: 'Accessible Web Interface',
+        detail:
+          'Available directly through the browser with no law-firm retainers or enterprise legal software barriers.',
+      },
+    ],
+    everydayScenarios: [
+      'Preparing factual documentation and a clean timeline ahead of a small-claims or landlord-tenant hearing.',
+      'Understanding unfamiliar legal terms in a court notice before deciding on your next steps.',
+      'Organizing correspondence, receipts, and procedural deadlines in one structured workspace.',
+    ],
+    specs: [
+      { label: 'Vertical', value: 'Law & Pro Se Support' },
+      { label: 'Live URL', value: 'lex.longlivemonarch.com' },
+      { label: 'Platform Type', value: 'Pro Se Legal Agent' },
+      { label: 'Best For', value: 'Self-represented everyday litigants' },
+    ],
+    notice:
+      'Lex provides legal information and pro se case organization tools; it does not constitute formal legal advice or attorney representation.',
+    imageUrl: BRAND_ASSETS.legalusImage,
+    imageAlt: 'Refined modern law library illuminated by a warm brass desk lamp at dusk',
   },
 ];
 
@@ -847,11 +886,11 @@ export const VERTICAL_OFFERINGS: Array<{
 }> = [
   {
     index: '01',
-    title: 'Law & Civic Access',
-    category: 'Law & Civic',
-    platformsLabel: 'Lex · GovServe · Civic Pie',
+    title: 'Creators & Independent Artists',
+    category: 'Creators & Artists',
+    platformsLabel: 'Artispreneur · Stage Path · ArtistEPKs · Submissionly · ArtSox',
     summary:
-      'Pro se legal organization, unified government agency lookup, and nonpartisan hyperlocal district tracking built directly on public clarity.',
+      'An AI manager and label workspace, wearable AI art creation, 6,669 US live venues and open mics, conversational EPK building, and 24,751 curated music submission outlets.',
   },
   {
     index: '02',
@@ -863,22 +902,14 @@ export const VERTICAL_OFFERINGS: Array<{
   },
   {
     index: '03',
-    title: 'Personal Finance & Credit',
-    category: 'Finance & Credit',
-    platformsLabel: 'Credit Fixer · Sentinel',
+    title: 'AI Craft & Literacy',
+    category: 'AI Education',
+    platformsLabel: 'LetsVibeAI · SkillCo',
     summary:
-      'Consumer-first credit report stewardship alongside cited-source AI market research designed for calm, independent financial decisions.',
+      'Free hands-on curriculum and builder workshops taking everyday creators from an initial idea to a real shipped product using modern AI agents.',
   },
   {
     index: '04',
-    title: 'Creators & Independent Artists',
-    category: 'Creators & Artists',
-    platformsLabel: 'ArtSox · Stage Path · ArtistEPKs · Submissionly',
-    summary:
-      'Wearable AI art creation, 6,669 US live venues and open mics, conversational EPK building, and 24,751 curated music submission outlets.',
-  },
-  {
-    index: '05',
     title: 'Business & Go-To-Market',
     category: 'Business & GTM',
     platformsLabel: 'Enably',
@@ -886,12 +917,20 @@ export const VERTICAL_OFFERINGS: Array<{
       'Instant website-to-GTM blueprints, ideal customer profiling, lean starter stacks, and approval-gated outbound playbooks for founders and sales teams.',
   },
   {
-    index: '06',
-    title: 'AI Craft & Literacy',
-    category: 'AI Education',
-    platformsLabel: 'LetsVibeAI · SkillCo',
+    index: '05',
+    title: 'Personal Finance & Credit',
+    category: 'Finance & Credit',
+    platformsLabel: 'Credit Fixer · Sentinel',
     summary:
-      'Free hands-on curriculum and builder workshops taking everyday creators from an initial idea to a real shipped product using modern AI agents.',
+      'Consumer-first credit report stewardship alongside cited-source AI market research designed for calm, independent financial decisions.',
+  },
+  {
+    index: '06',
+    title: 'Law & Civic Access',
+    category: 'Law & Civic',
+    platformsLabel: 'GovServe · Civic Pie · Lex',
+    summary:
+      'Unified government agency lookup, nonpartisan hyperlocal district tracking, and pro se legal organization built directly on public clarity.',
   },
 ];
 
@@ -922,12 +961,12 @@ export const FAQ_ITEMS = [
   {
     question: 'What is Monarch Super Intelligent Holdings?',
     answer:
-      'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc., led by President and Founder Patrick Diamitani. We own and operate a portfolio of 14 vertical AI applications and directories spanning law, healthcare, government, civic life, fitness, credit, market research, independent artists, wearable art, business go-to-market, and AI training.',
+      'Monarch Super Intelligent Holdings is a holding company owned and operated by Diamitani Industries, Inc., led by President and Founder Patrick Diamitani. We own and operate a portfolio of 15 vertical AI applications and directories spanning independent artists, wearable art, healthcare, AI training, business go-to-market, fitness, credit, market research, government, civic life and law.',
   },
   {
     question: 'How do I access each Monarch platform?',
     answer:
-      'Each vertical platform runs as its own dedicated web application. Click any platform in our Featured Platforms slider, the Platforms directory, or the Compare matrix to read our complete writeup and follow the direct external link straight to the live site.',
+      'Each vertical platform runs as its own dedicated web application. Click any platform in our platforms slider, the Platforms directory, or the Compare matrix to read our complete writeup and follow the direct external link straight to the live site.',
   },
   {
     question: 'Are directories like Healthie, Civic Pie, and creator tools accessible without steep subscriptions?',
